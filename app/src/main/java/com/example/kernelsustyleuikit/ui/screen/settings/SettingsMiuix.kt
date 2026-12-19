@@ -1,0 +1,164 @@
+package com.example.kernelsustyleuikit.ui.screen.settings
+
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.add
+import androidx.compose.foundation.layout.displayCutout
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.BugReport
+import androidx.compose.material.icons.rounded.ContactPage
+import androidx.compose.material.icons.rounded.Dashboard
+import androidx.compose.material.icons.rounded.Palette
+import androidx.compose.material.icons.rounded.Update
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import com.example.kernelsustyleuikit.R
+import com.example.kernelsustyleuikit.ui.UiMode
+import com.example.kernelsustyleuikit.ui.component.dialog.rememberLoadingDialog
+import com.example.kernelsustyleuikit.ui.component.miuix.SendLogDialog
+import com.example.kernelsustyleuikit.ui.theme.LocalEnableBlur
+import com.example.kernelsustyleuikit.ui.util.rememberBlurBackdrop
+import top.yukonga.miuix.kmp.basic.Card
+import top.yukonga.miuix.kmp.basic.Icon
+import top.yukonga.miuix.kmp.basic.MiuixScrollBehavior
+import top.yukonga.miuix.kmp.basic.Scaffold
+import top.yukonga.miuix.kmp.basic.TopAppBar
+import top.yukonga.miuix.kmp.blur.layerBackdrop
+import androidx.compose.foundation.lazy.rememberLazyListState
+import com.example.kernelsustyleuikit.ui.component.miuix.GradientBlurTopBar
+import com.example.kernelsustyleuikit.ui.component.miuix.PreferenceIcon
+import top.yukonga.miuix.kmp.preference.ArrowPreference
+import com.example.kernelsustyleuikit.ui.util.LocalPageBackdrop
+import top.yukonga.miuix.kmp.glass.GlassDropdownPreference
+import top.yukonga.miuix.kmp.preference.SwitchPreference
+import top.yukonga.miuix.kmp.theme.MiuixTheme.colorScheme
+import com.example.kernelsustyleuikit.ui.util.overScrollTopAppBar
+import top.yukonga.miuix.kmp.utils.overScrollVertical
+import top.yukonga.miuix.kmp.utils.scrollEndHaptic
+
+/**
+ * @author weishu
+ * @date 2023/1/1.
+ */
+@Composable
+fun SettingPagerMiuix(
+    uiState: SettingsUiState,
+    actions: SettingsScreenActions,
+    bottomInnerPadding: Dp,
+) {
+    val scrollBehavior = MiuixScrollBehavior()
+    val enableBlur = LocalEnableBlur.current
+    val backdrop = rememberBlurBackdrop(enableBlur)
+    val listState = rememberLazyListState()
+    val loadingDialog = rememberLoadingDialog()
+    val showSendLogDialog = rememberSaveable { mutableStateOf(false) }
+
+    Scaffold(
+        topBar = {
+            GradientBlurTopBar(
+                title = stringResource(R.string.settings),
+                scrollBehavior = scrollBehavior,
+                backdrop = backdrop,
+                isContentScrolled = listState.canScrollBackward,
+            )
+        },
+        popupHost = { },
+        contentWindowInsets = WindowInsets.systemBars.add(WindowInsets.displayCutout).only(WindowInsetsSides.Horizontal),
+    ) { innerPadding ->
+        Box(modifier = if (backdrop != null) Modifier.layerBackdrop(backdrop) else Modifier) {
+            LazyColumn(
+                state = listState,
+                modifier = Modifier
+                    .fillMaxHeight()
+                    .scrollEndHaptic()
+                    .overScrollTopAppBar(scrollBehavior)
+                    .nestedScroll(scrollBehavior.nestedScrollConnection)
+                    .padding(horizontal = 12.dp),
+                contentPadding = innerPadding,
+                overscrollEffect = null,
+            ) {
+                item {
+                    // round519 (用户: "把设置页的检查更新卡片先隐藏了, 毕竟现在还没") —
+                    // 尚未开源发布, 检查更新指向模板上游会误报; 开源发布时恢复本卡片
+                    // Card(
+                    //     modifier = Modifier
+                    //         .padding(top = 12.dp)
+                    //         .fillMaxWidth(),
+                    // ) {
+                    //     SwitchPreference(
+                    //         title = stringResource(id = R.string.settings_check_update),
+                    //         summary = stringResource(id = R.string.settings_check_update_summary),
+                    //         startAction = { PreferenceIcon(Icons.Rounded.Update) },
+                    //         checked = uiState.checkUpdate,
+                    //         onCheckedChange = actions.onSetCheckUpdate
+                    //     )
+                    // }
+
+                    Card(
+                        modifier = Modifier
+                            .padding(top = 12.dp)
+                            .fillMaxWidth(),
+                    ) {
+                        GlassDropdownPreference(
+                            backdrop = LocalPageBackdrop.current,
+                                                        title = stringResource(id = R.string.settings_ui_mode),
+                            summary = stringResource(id = R.string.settings_ui_mode_summary),
+                            items = UiMode.entries.map { it.name },
+                            startAction = { PreferenceIcon(Icons.Rounded.Dashboard) },
+                            selectedIndex = if (uiState.uiMode == UiMode.Material.value) 1 else 0,
+                            onSelectedIndexChange = actions.onSetUiModeIndex
+                        )
+                        ArrowPreference(
+                            title = stringResource(id = R.string.settings_theme),
+                            summary = stringResource(id = R.string.settings_theme_summary),
+                            startAction = { PreferenceIcon(Icons.Rounded.Palette) },
+                            onClick = actions.onOpenTheme
+                        )
+                        // round304: "模型管理"/"推理设置"两行删除 — 与RVC底栏页完全重合
+                        // (RVC页已有模型管理入口+五旋钮), 用户: 与RVC底栏重合的部分删除
+                    }
+
+                    Card(
+                        modifier = Modifier
+                            .padding(vertical = 12.dp)
+                            .fillMaxWidth(),
+                    ) {
+                        ArrowPreference(
+                            title = stringResource(id = R.string.send_log),
+                            startAction = { PreferenceIcon(Icons.Rounded.BugReport) },
+                            onClick = { showSendLogDialog.value = true },
+                        )
+                        SendLogDialog(
+                            show = showSendLogDialog.value,
+                            onDismissRequest = { showSendLogDialog.value = false },
+                            loadingDialog = loadingDialog
+                        )
+                        val about = stringResource(id = R.string.about)
+                        ArrowPreference(
+                            title = about,
+                            startAction = { PreferenceIcon(Icons.Rounded.ContactPage) },
+                            onClick = actions.onOpenAbout,
+                        )
+                    }
+                    Spacer(Modifier.height(bottomInnerPadding))
+                }
+            }
+        }
+    }
+}

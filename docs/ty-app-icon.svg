@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>Ty</title>
+  <defs>
+    <linearGradient id="pastel" gradientUnits="userSpaceOnUse" x1="64" y1="64" x2="448" y2="448">
+      <stop stop-color="#F4E4CB"/>
+      <stop offset="1" stop-color="#E9914F"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#pastel)">
+    <path d="M40 136 A96 96 0 0 1 136 40 H340 Q344 40 344 44 V132 Q344 136 340 136 H240 Q236 136 236 140 V332 Q236 336 232 336 H152 Q148 336 148 332 V140 Q148 136 144 136 Z"/>
+    <path d="M176 164 H262 Q265 164 267 167 L360 332 Q362 336 357 336 H271 Q268 336 266 333 L173 168 Q171 164 176 164 Z"/>
+    <path d="M391 164 H468 Q474 164 471 170 L372 372 C338 442 300 472 232 472 H196 Q192 472 192 468 V400 Q192 396 196 396 H232 C257 396 267 378 285 340 L386 167 Q387 164 391 164 Z"/>
+  </g>
+</svg>

@@ -1,0 +1,111 @@
+第三方开源组件与许可证清单 (OSS Licenses / NOTICE)
+====================================================
+本文件随应用分发, 与各许可证全文 (同目录) 一并构成本应用的开源合规文本。
+项目引用页的「第三方许可证全文」条目即指本文件与同目录全文。
+项目本体许可: GPL-3.0 (与 GPL-3.0 全文见 GPL-3.0.txt)。
+版权提示: MIT/BSD/Apache-2.0 各件的版权声明以各仓库 LICENSE 原文为准, 已随各条目
+标注来源与版权行; 分发时本文件与四份全文一并附带即满足各许可的署名/文本义务。
+
+[逐字移植代码]
+1. MicMask (PthConvert / pthkit)
+   来源: https://github.com/Taocrypt/MicMask
+   用途: engine/pthkit/{PthImport,MiniZip,PthConverter}.kt (逐字移植, 已改名/去其日志器)
+         + assets/pthkit.zip (0 初始化器转换模板, 无权重无音色内容)
+   许可: GNU GPL v3 — 全文见 GPL-3.0.txt
+   版权: 见各移植文件头部出处声明; 修改标记: 移植文件头部注明移植与改动日期。
+   本应用整体以 GPL-3.0 发布, 与该许可相容。
+
+[随包二进制]
+2. ONNX Runtime Android (含 libonnxruntime.so)
+   来源: https://github.com/microsoft/onnxruntime
+   许可: MIT — 全文见 MIT.txt
+   版权: Copyright (c) Microsoft Corporation
+3. ONNX Runtime QNN EP (Execution Provider)
+   来源: https://github.com/onnxruntime/onnxruntime-qnn
+   许可: MIT — 全文见 MIT.txt
+
+[算法参考 / 重实现]
+4. RVC (Retrieval-based Voice Conversion WebUI)
+   来源: https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI
+   用途: 变声算法参考, 引擎为自有实现
+   许可: MIT — 全文见 MIT.txt
+4b. mobile-rvc
+   来源: https://github.com/nasuiyile/mobile-rvc
+   用途: .pth 手机端导入思路参考 (engine/pthkit 自有实现, 无代码引入)
+   许可: MIT — 全文见 MIT.txt
+
+[库依赖 (编译进 APK)]
+5. Miuix (compose-miuix-ui 全家: ui / icons-symbol / preference / blur /
+   material / glass / shader / squircle / navigation3-ui)
+   来源: https://github.com/compose-miuix-ui/miuix
+   许可: Apache-2.0 — 全文见 Apache-2.0.txt
+   (navigation3-ui 的 NavTransitionEasing 公式在 app 内同式复刻, 源文件保留
+    Apache-2.0 署名注释 — ui/oobe/OobeScreen.kt; example 移植件: 悬浮底栏
+    IosLiquidGlassNavigationBar / BgEffect 背景特效 / 动效组件, 文件头保留署名)
+6. AndroidX / Jetpack Compose / Kotlin / kotlinx-coroutines /
+   androidx.navigation3 / androidx.navigationevent / androidx.webkit 等
+   来源: https://github.com/androidx/androidx / https://developer.android.com
+         / https://github.com/JetBrains
+   许可: Apache-2.0 — 全文见 Apache-2.0.txt
+   (Android 平台基础 = AOSP, 见条 10; round517 项目引用页补 AndroidX / AOSP 条目)
+7. okhttp
+   来源: https://github.com/square/okhttp
+   许可: Apache-2.0 — 全文见 Apache-2.0.txt
+8. commonmark-java 及 GFM 扩展 (tables / strikethrough / autolink /
+   task-list-items)
+   来源: https://github.com/atlassian/commonmark-java
+   许可: BSD-2-Clause — 全文见 BSD-2-Clause.txt
+   版权: Copyright (c) 2015-2020, Atlassian Pty Ltd
+9. AndroidHiddenApiBypass
+   来源: https://github.com/LSPosed/AndroidHiddenApiBypass
+   许可: Apache-2.0 — 全文见 Apache-2.0.txt
+
+[源码片段]
+10. AOSP HanziToPinyin (HanziToPinyin.java, ui/util)
+    来源: Android Open Source Project (frameworks/base)
+    许可: Apache-2.0 — 全文见 Apache-2.0.txt
+    版权: Copyright (C) 2009 The Android Open Source Project (文件头保留)
+10b. AndroidLiquidGlass (ui/component/liquid/{CombinedBackdrop,Lens,InnerShadow,Vibrancy}.kt)
+    来源: https://github.com/Kyant0/AndroidLiquidGlass
+    用途: 液态玻璃折射/背景采样实现, 经 compose-miuix-ui example 改编后移植
+    许可: Apache-2.0 — 全文见 Apache-2.0.txt
+    版权: 文件头保留原署名 (Adapted from Kyant0/AndroidLiquidGlass, Apache 2.0)。
+
+[资产 / 设计]
+11. WebView markdown 展示资产 (assets/webview/*)
+    来源: 随 KernelSU Style UI Kit 模板工程 (GPL-3.0) 引入, 无独立许可头;
+          由本项目 GPL-3.0 整体覆盖。
+12. Material Design 3 设计规范
+    来源: https://m3.material.io
+    许可: CC-BY-4.0 — 仅设计规范参考, 未复制受版权素材; 归属标注于此。
+12b. 感谢名单头像 (res/drawable-nodpi/avatar_thanks_*.jpg)
+    来源: 感谢名单本人提供并同意使用; 肖像权与图片权利归各本人所有。
+11b. Primer github-syntax 高亮主题 (assets/webview/syntax_light.css / syntax_dark.css)
+    ⚠ round490 复查补漏: 文件头注释明确来自 primer 语法高亮仓库 (dark 为同族主题,
+    注释同样保留于文件头), 不属条11"无独立许可头"范畴 — 单列登记。
+    来源: https://github.com/primer/github-syntax-light
+    许可: MIT — 全文见 MIT.txt
+13. KernelSU Manager — 界面风格与实现参考。
+    ⚠ 修正 (round473 合规复查): 自 0.0.227 起悬浮底栏 (ui/component/FloatingBottomBar.kt)
+    以其 Apache-2.0 改编件 (源自 compose-miuix-ui example) 为基底再移植, 双署名链
+    保留于文件头; KernelSU 本体为 GPL-2.0, 与本项目无代码组合关系。
+14. Qualcomm QNN / AI Engine Direct SDK — 高通专有许可。
+    ⚠ 实况 (round391 合规复查修正; round529 升级同步): 本应用【随包分发】其运行库 —
+    APK lib/arm64-v8a/ 含 20 个 QNN 运行库 (libQnnHtp/Dsp/Gpu/System 及
+    V66/V68/V69/V73/V75/V79/V81/V85 各代 Skel/Stub), 由依赖
+    com.qualcomm.qti:qnn-runtime:2.53.0 与 onnxruntime-android-qnn:2.9.0 带入
+    (V85 = 骁龙 8 Elite Gen6 档)。
+     再分发按 Qualcomm AI Stack License 执行；依赖附带的原始 Notice 见 Qualcomm-QNN-NOTICE.txt。
+15. material-color-utilities (com.materialkolor 发行)
+    来源: https://github.com/jordond/MaterialKolor
+    许可: MIT — 全文见 MIT.txt (POM license 核实)
+    用途: 主题色彩工具 (miuix 传递依赖, 直接声明)
+16. TorchFCPE (FCPE 基频提取, CNChTu/FCPE)
+    来源: https://github.com/CNChTu/FCPE
+    许可: MIT — 全文见 MIT.txt
+     版权: Copyright (c) 2023 CN_ChiTu。
+     用途: 内置基频提取模型 fcpe_c_v001，经 tools/fcpe 转换为 ONNX/fp16。
+           仓库许可证及权重的具体分发范围应按上游发布记录核验。
+
+———————————————————————————————————————————————
+本清单与 About→开源许可 界面一致; 若有遗漏以许可证全文与各源文件头部声明为准。

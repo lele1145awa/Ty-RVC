@@ -1,0 +1,211 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name" translatable="false">Ty RVC</string>
+    <string name="home_sample_notification" translatable="false">窝是一条通知</string>
+    <string name="home_app_version" translatable="false">App 版本</string>
+    <string name="home_example_link_title" translatable="false">官方网站</string>
+    <string name="home_example_link_subtitle" translatable="false">还没做</string>
+    <string name="home_example_link_url" translatable="false">https://apple.cn</string>
+    <string name="permission_section">权限授权状态</string>
+    <string name="permission_ready">核心权限已就绪，可正常使用相关功能。</string>
+    <string name="permission_missing">请先授予缺失权限。</string>
+    <string name="permission_storage">存储访问</string>
+    <string name="permission_notification">通知权限</string>
+    <string name="permission_microphone">麦克风</string>
+    <string name="permission_battery">电池白名单</string>
+    <string name="permission_overlay">悬浮窗</string>
+    <string name="permission_granted">已授权</string>
+    <string name="permission_optional">可选</string>
+    <string name="permission_action_required">待处理</string>
+    <string name="permission_grant_action">去授权</string>
+    <string name="permission_status_ready_title">授权已完成</string>
+    <string name="permission_status_missing_title">需要完成授权</string>
+    <string name="home">主页</string>
+    <string name="confirm">确认</string>
+    <string name="settings">设置</string>
+    <string name="rvc_tab" translatable="false">RVC</string>
+    <string name="rvc_section_models" translatable="false">模型管理</string>
+    <string name="rvc_section_params" translatable="false">转换参数</string>
+    <string name="rvc_section_output" translatable="false">输出</string>
+    <string name="rvc_settings" translatable="false">RVC设置</string>
+    <string name="rvc_settings_summary" translatable="false">模型选择与转换选项</string>
+    <string name="import_content_info_title" translatable="false">导入内容模型</string>
+    <string name="import_content_info_msg" translatable="false">这里导入【内容特征提取器】contentvec/HuBERT，不是变声模型。\n格式：ONNX（后缀 .onnx），如 contentvec_v2.onnx。\n不支持 .pth / .safetensors 等其他格式。\n基频模型（rmvpe.onnx）请在下方「F0 模型」槽位导入。</string>
+    <string name="import_voice_info_title" translatable="false">导入变声模型</string>
+    <string name="import_voice_info_msg" translatable="false">这里导入 RVC 变声模型。\n格式一：ONNX（后缀 .onnx），如 rvc_whole.onnx，需标准 RVC v2 输入（phone/phone_lengths/pitch/sid/nsff0）。\n格式二：PyTorch（后缀 .pth）— 应用内自动转换为 ONNX（v1/v2、32k/40k/48k、需带音高 f0=1），转换需数秒。\n不支持 .safetensors 等其他格式。</string>
+    <string name="import_f0_info_title" translatable="false">导入 F0 模型</string>
+    <string name="import_f0_info_msg" translatable="false">这里导入【基频提取器】，不是变声模型/内容模型。\n支持两种 ONNX（导入时自动识别）：RMVPE（如 rmvpe.onnx）或 FCPE（TorchFCPE 导出图）。\n可选模型，用于提升变声准确度、防止声调翻转/压平/失真。\n不支持 .pth / .safetensors 等其他格式。</string>
+    <string name="import_info_pick" translatable="false">去选择文件</string>
+    <string name="live_title" translatable="false">实时变声</string>
+    <string name="live_latency_title">实时延迟档</string>
+    <string name="live_latency_summary">低延迟响应更快，稳定优先更少卡顿，重开生效</string>
+    <string name="live_latency_low">低延迟</string>
+    <string name="live_latency_stable">稳定优先</string>
+    <string name="about">关于</string>
+    <string name="send_log">发送日志</string>
+    <string name="settings_check_update">检查更新</string>
+    <string name="settings_check_update_summary">在应用启动后自动检查是否有最新版</string>
+    <string name="settings_enable_predictive_back">预测性返回手势</string>
+    <string name="settings_enable_predictive_back_summary">启用对预测性返回手势的支持</string>
+    <string name="save_log">保存日志</string>
+    <string name="log_saved">日志已保存</string>
+    <string name="processing">处理中…</string>
+    <string name="settings_theme">主题设置</string>
+    <string name="settings_theme_summary">自定义更多主题选项</string>
+    <string name="settings_theme_mode_system">跟随系统</string>
+    <string name="settings_theme_mode_light">浅色</string>
+    <string name="settings_theme_mode_dark">深色</string>
+    <string name="settings_monet">启用 Monet 颜色</string>
+    <string name="settings_key_color">强调色</string>
+    <string name="settings_key_color_default">默认</string>
+    <string name="settings_ui_mode">界面风格</string>
+    <string name="settings_ui_mode_summary">选择应用的界面风格</string>
+    <string name="settings_page_scale">界面缩放</string>
+    <string name="settings_page_scale_summary">调整全局显示比例</string>
+    <string name="settings_color_spec">色彩标准</string>
+    <string name="settings_color_style">色彩风格</string>
+    <string name="color_blue">蓝色</string>
+    <string name="color_red">红色</string>
+    <string name="color_green">绿色</string>
+    <string name="color_purple">紫色</string>
+    <string name="color_orange">橙色</string>
+    <string name="color_teal">青绿</string>
+    <string name="color_pink">粉色</string>
+    <string name="color_brown">棕色</string>
+    <string name="color_deep_purple">深紫</string>
+    <string name="color_indigo">靛青</string>
+    <string name="color_cyan">青色</string>
+    <string name="color_yellow">黄色</string>
+    <string name="color_amber">琥珀</string>
+    <string name="color_blue_grey">灰蓝</string>
+    <string name="color_sakura">樱花</string>
+    <string name="settings_enable_blur">模糊</string>
+    <string name="settings_enable_blur_summary">启用顶栏和底栏的模糊效果</string>
+    <string name="settings_floating_bottom_bar">悬浮底栏</string>
+    <string name="settings_floating_bottom_bar_summary">使用 Apple 风格的悬浮底栏</string>
+    <string name="settings_floating_bottom_bar_style">样式</string>
+    <string name="settings_enable_glass">液态玻璃</string>
+    <string name="settings_enable_glass_summary">启用悬浮底栏的液态玻璃效果</string>
+    <string name="disclaimer_title" translatable="false">用户协议</string>
+    <string name="disclaimer_content" translatable="false">欢迎使用 Ty RVC（以下简称"本软件"）。本软件是一款开源的 AI 实时变声与声音合成工具，仅供学习、研究与娱乐用途。请您在使用前仔细阅读并充分理解本《用户协议》（未成年人应在监护人陪同下阅读），特别是免除或限制责任、争议解决的条款。勾选同意并继续，即表示您已接受本协议的全部条款；如不同意，请退出并不使用本软件。\n\n一、使用规范\n您承诺在使用本软件时遵守法律法规及本协议，尤其：\n1. 仅将本软件用于学习、研究、娱乐等合法目的，禁止用于冒充他人、诈骗、骚扰、诽谤、身份验证绕过或任何违法用途；不得虚构事实、隐瞒真相以误导、欺骗他人；\n2. 不制作、不传播任何违反法律法规的内容；\n3. 使用他人声音模型前须取得权利人授权；使用真人或角色的声音、肖像等可能涉及他人权益，训练或合成前应取得合法授权；\n4. 涉及未成年人的，须取得其监护人同意；\n5. 依法需要标识的合成内容，请按要求显著标识，不得删除或篡改水印、元数据；不得删除本软件及其副本上的著作权信息，或避开为保护知识产权设置的技术措施；\n6. 不利用本软件侵害他人名誉权、隐私权、肖像权、声音权益、知识产权及其他合法权益。\n\n二、数据与隐私\n本软件的录音、变声、模型导入与处理均在您的设备本地完成，不收集、不上传您的声音、模型及个人信息。\n\n三、责任与免责\n1. 本软件按"现状"提供，不保证运行不中断或无错误，不保证满足您的全部要求；\n2. 本软件依赖第三方组件与模型文件（如 ONNX Runtime、高通 QNN 运行库等），其可用性与风险按相应许可约定执行；\n3. 使用者自行承担使用本软件产生的全部责任；因不当使用产生的一切后果（包括行政处罚、民事赔偿、刑事责任）由使用者自行承担；如因您的行为使开发者遭受损失、第三方索赔或行政处罚，您应承担赔偿责任（包括合理维权费用）；\n4. 以上为使用提醒，不构成法律意见，也不减轻或免除使用者依法应承担的责任。\n\n四、知识产权与开源许可\n本软件按 GPL-3.0 开源协议提供，您可以依该协议使用、修改与分发；本协议不施加与 GPL-3.0 相冲突的额外限制。第三方组件许可信息见应用内"项目引用"。\n\n五、协议说明\n1. 本协议可能随版本更新而修订，修订后在应用内公布；继续使用即视为接受修订；\n2. 本协议部分条款无效或不可执行的，其余条款仍然有效；\n3. 本协议适用中华人民共和国法律。协议版本 1.1，更新于 2026 年 12 月 16 日。\n\n请仔细阅读上述条款，滑动至底部并等待倒计时结束后点击同意。</string>
+    <string name="disclaimer_agree" translatable="false">我已知晓并同意</string>
+    <string name="disclaimer_agree_countdown" translatable="false">我已知晓并同意（%1$d s）</string>
+    <string name="oobe_start" translatable="false">开始</string>
+    <string name="oobe_decline" translatable="false">拒绝并退出</string>
+    <string name="oobe_terms_check" translatable="false">我已阅读并同意《用户协议》</string>
+    <string name="oobe_terms_scroll_hint" translatable="false">请滑动阅读至底部</string>
+    <string name="privacy_title" translatable="false">隐私政策</string>
+    <string name="oobe_privacy_check" translatable="false">我已阅读并同意《隐私政策》</string>
+    <string name="privacy_content" translatable="false">Ty RVC 在设备上处理录音、模型和音频，不会自动上传这些文件。\n\n一、本地处理与保存\n麦克风用于实时变声。输入、转换结果、实时录音和诊断记录可能暂存在应用存储中；可通过 Android 应用设置清除应用数据。已导出文件须在保存位置单独删除。应用配置了排除系统备份和设备迁移的规则。\n\n二、联网与主动分享\n本版本不自动检查更新。打开外部链接或在线文档时，目标网站可能收到 IP 地址等连接信息。导出至云盘、分享音频或日志均由您主动选择；目标服务按其自身规则处理。诊断报告可能含设备型号、系统构建信息及应用日志，请在分享前检查。\n\n三、权限\n麦克风用于实时录音；存储用于导入和导出；通知用于状态提示；其他可选系统权限以相应设置页说明为准。您可以在系统设置中管理权限。\n\n四、他人和未成年人数据\n使用他人音频或声音模型须有合法依据；涉及未成年人时应遵守适用的监护人同意等要求。\n\n五、联系我们\n咨询或投诉请联系您取得本软件的发布者；公开发行时应一并提供有效的隐私联系渠道。本政策更新于 2026 年 12 月 19 日。</string>
+    <string name="oobe_permissions_title" translatable="false">权限申请</string>
+    <string name="oobe_perm_mic_title" translatable="false">麦克风（可选）</string>
+    <string name="oobe_perm_mic_desc" translatable="false">用于实时变声</string>
+    <string name="oobe_perm_files_title" translatable="false">文件与存储（可选）</string>
+    <string name="oobe_perm_files_desc" translatable="false">用于导入与导出模型、音频</string>
+    <string name="oobe_perm_notify_title" translatable="false">通知（可选）</string>
+    <string name="oobe_perm_notify_desc" translatable="false">用于任务进度与完成提示</string>
+    <string name="oobe_perm_battery_title" translatable="false">电池白名单（可选）</string>
+    <string name="oobe_perm_battery_desc" translatable="false">用于防止变声被系统打断</string>
+    <string name="oobe_perm_grant" translatable="false">申请</string>
+    <string name="oobe_perm_granted" translatable="false">已授予</string>
+    <string name="oobe_next" translatable="false">下一步</string>
+    <string name="oobe_appearance_title" translatable="false">选择外观</string>
+    <string name="oobe_appearance_desc" translatable="false">两种界面风格，之后随时可在设置中切换</string>
+    <string name="oobe_models_title" translatable="false">导入模型</string>
+    <string name="oobe_models_desc" translatable="false">导入两个模型后即可直接开始，也可跳过稍后导入</string>
+    <string name="oobe_model_one" translatable="false">内容模型</string>
+    <string name="oobe_model_two" translatable="false">变声模型</string>
+    <string name="oobe_model_f0" translatable="false">F0模型</string>
+    <string name="oobe_model_f0_hint" translatable="false">支持.onnx</string>
+    <string name="oobe_models_hint" translatable="false">支持 .onnx / .pth</string>
+    <string name="oobe_models_hint_content" translatable="false">支持 .onnx</string>
+    <string name="oobe_mode_miuix_desc" translatable="false">小米澎湃OS美学设计风格</string>
+    <string name="oobe_mode_m3_desc" translatable="false">谷歌标准M3规范设计风格</string>
+    <string name="oobe_import" translatable="false">导入</string>
+    <string name="oobe_imported" translatable="false">已导入</string>
+    <string name="oobe_next_step" translatable="false">下一步</string>
+    <string name="oobe_skip" translatable="false">跳过</string>
+    <string name="oobe_done_title" translatable="false">一切就绪</string>
+    <string name="oobe_finish" translatable="false">开始使用</string>
+    <string name="credits_title" translatable="false">项目引用</string>
+    <string name="thanks_title" translatable="false">感谢名单</string>
+    <string name="thanks_order_title" translatable="false">排名不分先后顺序</string>
+    <string name="thanks_space_prefix" translatable="false">个人空间: </string>
+    <string name="home_device_info" translatable="false">设备信息</string>
+    <string name="home_device_model" translatable="false">手机型号</string>
+    <string name="home_device_soc" translatable="false">SoC 型号</string>
+    <string name="home_device_memory" translatable="false">设备内存</string>
+    <string name="home_device_android" translatable="false">安卓版本</string>
+    <string name="home_device_kernel" translatable="false">内核版本</string>
+    <string name="models_title">模型管理</string>
+<string name="models_import">导入模型</string>
+<string name="models_import_summary">点击导入.onnx文件或.pth文件</string>
+<string name="models_empty">还没有导入任何模型, 先导入一个 ONNX 文件。</string>
+<string name="models_selected">已选中</string>
+<string name="models_delete_title">删除模型</string>
+<string name="models_delete_msg">将删除已导入的模型文件, 之后可重新导入。</string>
+<string name="models_delete_confirm">删除</string>
+<string name="models_cancel">取消</string>
+<string name="infer_chunk_t">分块长度</string>
+<string name="infer_chunk_t_summary">每块帧数。越小延迟越低，越大越完整；静态模型可能仅支持 256。</string>
+<string name="infer_backend">推理后端</string>
+<string name="infer_backend_summary">NPU 走专用芯片更快更省电（需拆分对模型）；CPU 兼容最好，为默认。</string>
+    <string name="rvc_znoise_title">采样噪声</string>
+    <string name="rvc_znoise_summary">重导.pth 时烘焙噪声进模型。关闭沙音少更纯净；高稳定性更好。</string>
+    <string name="rvc_znoise_off">关闭</string>
+    <string name="rvc_znoise_low">低</string>
+    <string name="rvc_znoise_mid">中</string>
+    <string name="rvc_znoise_high">高</string>
+<string name="infer_fp16">fp16 精度</string>
+<string name="infer_fp16_summary">默认跟随引擎，强制仅推荐输出数值异常时使用。</string>
+<string name="infer_fp16_default">默认</string>
+<string name="infer_fp16_on">强制开启</string>
+<string name="infer_fp16_off">强制关闭</string>
+<string name="infer_burst">爆发模式</string>
+<string name="infer_burst_summary">在转换时保持NPU最高频率(可能导致设备发热)。</string>
+<!-- round520 (设置项补齐): 响度跟随/线程数/变调/边缘填充/提取后释放 -->
+<string name="infer_rms_title">响度跟随</string>
+<string name="infer_rms_summary">输出音量起伏跟随原声，减轻块率波动感。0=关闭，推荐 0.25。</string>
+<string name="infer_threads_title">CPU 线程数</string>
+<string name="infer_threads_summary">推理与特征提取线程数。0=自动（2-8），调低可降温省电。</string>
+<string name="infer_upkey_title">变调（半音）</string>
+<string name="infer_upkey_summary">整体升降调。男声转女声约 +12，负值降调。</string>
+<string name="infer_padsec_title">边缘填充</string>
+<string name="infer_padsec_summary">输入/输出两端反射填充秒数，减轻首尾失真。</string>
+<string name="infer_release_title">提取后释放</string>
+<string name="infer_release_summary">特征提取完立即释放模型会话，降低峰值内存（推荐开启）。</string>
+<!-- round526 (用户: F0 来源下拉) -->
+<string name="f0_source_title">F0 来源</string>
+<string name="f0_source_summary">若未导入将使用内置FCPE模型</string>
+<string name="f0_source_builtin">内置 FCPE</string>
+<string name="f0_source_custom">自定义</string>
+<string name="f0_builtin_ready">内置 FCPE 已就绪（f0_c_v001）</string>
+<!-- round520: RVC 设置父子页分类标题 -->
+<string name="rvc_page_models">模型管理</string>
+<string name="rvc_page_params">转换参数</string>
+<string name="rvc_page_output">输出</string>
+<string name="rvc_page_advanced">高级选项</string>
+<string name="infer_out_sr">输出采样率</string>
+<string name="infer_out_sr_summary">对输出的音频重采样，原生则保持模型自身的采样率。</string>
+    <string name="settings_theme_group_interface">界面</string>
+    <string name="settings_theme_group_navigation">导航</string>
+    <string name="profile_default">默认</string>
+    <string name="nav_rail_expand">展开导航栏</string>
+    <string name="nav_rail_collapse">收起导航栏</string>
+<string name="infer_sr_native">原生</string>
+<string name="convert_title">变声转换</string>
+<string name="convert_home_summary">选择音频,用你的模型开始变声</string>
+<string name="convert_input">输入音频</string>
+<string name="convert_input_empty">点击选择文件 (WAV/MP3/M4A/FLAC)</string>
+<string name="convert_content">内容模型 (contentvec)</string>
+<string name="convert_content_ready">已就绪</string>
+<string name="convert_content_missing">未导入 — 变声需要它提取内容特征</string>
+<string name="convert_voice_model">变声模型与设置</string>
+<string name="convert_model_missing">先在模型管理导入并选中模型</string>
+<string name="convert_run">开始转换</string>
+<string name="convert_run_hint">按上方选中的模型与设置进行转换</string>
+<string name="convert_play">播放结果</string>
+<string name="convert_stop">停止</string>
+<string name="convert_save">保存 WAV</string>
+<string name="convert_cancel">取消转换</string>
+</resources>
