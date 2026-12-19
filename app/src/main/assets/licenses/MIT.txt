@@ -1,10 +1,14 @@
-MIT License (used by: RVC, ONNX Runtime, ONNX Runtime QNN EP)
+MIT License — copyright notices for listed components
 ================================================================
 
 Copyright (c) The RVC-Project contributors
   (Retrieval-based-Voice-Conversion-WebUI)
 Copyright (c) Microsoft Corporation
   (ONNX Runtime, ONNX Runtime QNN Execution Provider)
+Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+  (ONNX Runtime QNN Execution Provider)
+Copyright (c) 2026 Jordon de Hoog
+  (MaterialKolor project)
 Copyright (c) 2023 CN_ChiTu
   (TorchFCPE)
 

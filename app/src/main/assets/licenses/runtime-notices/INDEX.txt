@@ -1,0 +1,456 @@
+Release 运行时依赖许可索引
+
+来源：Gradle releaseRuntimeClasspath 解析的唯一构件。包含传递依赖；不表示每个类都保留在 R8 输出。
+附带文档按字节去重，保留原文。仅扫描构件及内嵌 JAR 中可识别的许可和通知；不包含 lint.jar（不进入运行时）。
+包内未见原文不是无许可义务；POM 条目是元数据，不替代许可、版权或 NOTICE。
+高通 AAR 自带适用协议 PDF（本索引不复制）及原始 NOTICE（随应用保留）。
+
+androidx.activity:activity-compose:1.13.0
+  POM: The Apache Software License, Version 2.0 — http://www.apache.org/licenses/LICENSE-2.0.txt
+  META-INF/androidx/activity/activity-compose/LICENSE.txt -> ONNX-Runtime-LICENSE-1DS.txt
+
+androidx.activity:activity-ktx:1.13.0
+  POM: The Apache Software License, Version 2.0 — http://www.apache.org/licenses/LICENSE-2.0.txt
+  META-INF/androidx/activity/activity-ktx/LICENSE.txt -> ONNX-Runtime-LICENSE-1DS.txt
+
+androidx.activity:activity:1.13.0
+  POM: The Apache Software License, Version 2.0 — http://www.apache.org/licenses/LICENSE-2.0.txt
+  META-INF/androidx/activity/activity/LICENSE.txt -> ONNX-Runtime-LICENSE-1DS.txt
+
+androidx.annotation:annotation-experimental:1.4.1
+  POM: The Apache Software License, Version 2.0 — http://www.apache.org/licenses/LICENSE-2.0.txt
+  未发现名称匹配的内嵌许可或 NOTICE 文件
+
+androidx.annotation:annotation-jvm:1.10.0
+  POM: The Apache Software License, Version 2.0 — http://www.apache.org/licenses/LICENSE-2.0.txt
+  META-INF/androidx/annotation/annotation/LICENSE.txt -> ONNX-Runtime-LICENSE-1DS.txt
+
+androidx.arch.core:core-common:2.2.0
+  POM: The Apache Software License, Version 2.0 — http://www.apache.org/licenses/LICENSE-2.0.txt
+  未发现名称匹配的内嵌许可或 NOTICE 文件
+
+androidx.arch.core:core-runtime:2.2.0
+  POM: The Apache Software License, Version 2.0 — http://www.apache.org/licenses/LICENSE-2.0.txt
+  未发现名称匹配的内嵌许可或 NOTICE 文件
+
+androidx.autofill:autofill:1.0.0
+  POM: The Apache Software License, Version 2.0 — http://www.apache.org/licenses/LICENSE-2.0.txt
+  未发现名称匹配的内嵌许可或 NOTICE 文件
+
+androidx.collection:collection-jvm:1.6.0
+  POM: The Apache Software License, Version 2.0 — http://www.apache.org/licenses/LICENSE-2.0.txt
+  META-INF/androidx/collection/collection/LICENSE.txt -> ONNX-Runtime-LICENSE-1DS.txt
+
+androidx.collection:collection-ktx:1.6.0
+  POM: The Apache Software License, Version 2.0 — http://www.apache.org/licenses/LICENSE-2.0.txt
+  META-INF/androidx/collection/collection-ktx/LICENSE.txt -> ONNX-Runtime-LICENSE-1DS.txt
+
+androidx.compose.animation:animation-android:1.13.0
+  POM: The Apache Software License, Version 2.0 — http://www.apache.org/licenses/LICENSE-2.0.txt
+  META-INF/androidx/compose/animation/animation/LICENSE.txt -> ONNX-Runtime-LICENSE-1DS.txt
+
+androidx.compose.animation:animation-core-android:1.13.0
+  POM: The Apache Software License, Version 2.0 — http://www.apache.org/licenses/LICENSE-2.0.txt
+  META-INF/androidx/compose/animation/animation-core/LICENSE.txt -> ONNX-Runtime-LICENSE-1DS.txt
+
+androidx.compose.foundation:foundation-android:1.13.0
+  POM: The Apache Software License, Version 2.0 — http://www.apache.org/licenses/LICENSE-2.0.txt
+  META-INF/androidx/compose/foundation/foundation/LICENSE.txt -> ONNX-Runtime-LICENSE-1DS.txt
+
+androidx.compose.foundation:foundation-layout-android:1.13.0
+  POM: The Apache Software License, Version 2.0 — http://www.apache.org/licenses/LICENSE-2.0.txt
+  META-INF/androidx/compose/foundation/foundation-layout/LICENSE.txt -> ONNX-Runtime-LICENSE-1DS.txt
+
+androidx.compose.material3:material3-android:1.5.0
+  POM: The Apache Software License, Version 2.0 — http://www.apache.org/licenses/LICENSE-2.0.txt
+  META-INF/androidx/compose/material3/material3/LICENSE.txt -> ONNX-Runtime-LICENSE-1DS.txt
+
+androidx.compose.material3:material3-ripple-android:1.5.0
+  POM: The Apache Software License, Version 2.0 — http://www.apache.org/licenses/LICENSE-2.0.txt
+  META-INF/androidx/compose/material3/material3-ripple/LICENSE.txt -> ONNX-Runtime-LICENSE-1DS.txt
+
+androidx.compose.material3:material3-window-size-class-android:1.5.0
+  POM: The Apache Software License, Version 2.0 — http://www.apache.org/licenses/LICENSE-2.0.txt
+  META-INF/androidx/compose/material3/material3-window-size-class/LICENSE.txt -> ONNX-Runtime-LICENSE-1DS.txt
+
+androidx.compose.material:material-icons-core-android:1.7.8
+  POM: The Apache Software License, Version 2.0 — http://www.apache.org/licenses/LICENSE-2.0.txt
+  未发现名称匹配的内嵌许可或 NOTICE 文件
+
+androidx.compose.material:material-icons-extended-android:1.7.8
+  POM: The Apache Software License, Version 2.0 — http://www.apache.org/licenses/LICENSE-2.0.txt
+  未发现名称匹配的内嵌许可或 NOTICE 文件
+
+androidx.compose.material:material-ripple-android:1.12.1
+  POM: 未见该构件 POM 直接声明（可能继承或另附）
+  META-INF/androidx/compose/material/material-ripple/LICENSE.txt -> ONNX-Runtime-LICENSE-1DS.txt
+
+androidx.compose.runtime:runtime-android:1.13.0
+  POM: The Apache Software License, Version 2.0 — http://www.apache.org/licenses/LICENSE-2.0.txt
+  META-INF/androidx/compose/runtime/runtime/LICENSE.txt -> ONNX-Runtime-LICENSE-1DS.txt
+
+androidx.compose.runtime:runtime-annotation-android:1.13.0
+  POM: The Apache Software License, Version 2.0 — http://www.apache.org/licenses/LICENSE-2.0.txt
+  META-INF/androidx/compose/runtime/runtime-annotation/LICENSE.txt -> ONNX-Runtime-LICENSE-1DS.txt
+
+androidx.compose.runtime:runtime-retain-android:1.13.0
+  POM: The Apache Software License, Version 2.0 — http://www.apache.org/licenses/LICENSE-2.0.txt
+  META-INF/androidx/compose/runtime/runtime-retain/LICENSE.txt -> ONNX-Runtime-LICENSE-1DS.txt
+
+androidx.compose.runtime:runtime-saveable-android:1.13.0
+  POM: The Apache Software License, Version 2.0 — http://www.apache.org/licenses/LICENSE-2.0.txt
+  META-INF/androidx/compose/runtime/runtime-saveable/LICENSE.txt -> ONNX-Runtime-LICENSE-1DS.txt
+
+androidx.compose.ui:ui-android:1.13.0
+  POM: The Apache Software License, Version 2.0 — http://www.apache.org/licenses/LICENSE-2.0.txt
+  META-INF/androidx/compose/ui/ui/LICENSE.txt -> ONNX-Runtime-LICENSE-1DS.txt
+
+androidx.compose.ui:ui-geometry-android:1.13.0
+  POM: The Apache Software License, Version 2.0 — http://www.apache.org/licenses/LICENSE-2.0.txt
+  META-INF/androidx/compose/ui/ui-geometry/LICENSE.txt -> ONNX-Runtime-LICENSE-1DS.txt
+
+androidx.compose.ui:ui-graphics-android:1.13.0
+  POM: The Apache Software License, Version 2.0 — http://www.apache.org/licenses/LICENSE-2.0.txt
+  META-INF/androidx/compose/ui/ui-graphics/LICENSE.txt -> ONNX-Runtime-LICENSE-1DS.txt
+
+androidx.compose.ui:ui-text-android:1.13.0
+  POM: The Apache Software License, Version 2.0 — http://www.apache.org/licenses/LICENSE-2.0.txt
+  META-INF/androidx/compose/ui/ui-text/LICENSE.txt -> ONNX-Runtime-LICENSE-1DS.txt
+
+androidx.compose.ui:ui-tooling-preview-android:1.13.0
+  POM: The Apache Software License, Version 2.0 — http://www.apache.org/licenses/LICENSE-2.0.txt
+  META-INF/androidx/compose/ui/ui-tooling-preview/LICENSE.txt -> ONNX-Runtime-LICENSE-1DS.txt
+
+androidx.compose.ui:ui-unit-android:1.13.0
+  POM: The Apache Software License, Version 2.0 — http://www.apache.org/licenses/LICENSE-2.0.txt
+  META-INF/androidx/compose/ui/ui-unit/LICENSE.txt -> ONNX-Runtime-LICENSE-1DS.txt
+
+androidx.compose.ui:ui-util-android:1.13.0
+  POM: The Apache Software License, Version 2.0 — http://www.apache.org/licenses/LICENSE-2.0.txt
+  META-INF/androidx/compose/ui/ui-util/LICENSE.txt -> ONNX-Runtime-LICENSE-1DS.txt
+
+androidx.concurrent:concurrent-futures:1.1.0
+  POM: The Apache Software License, Version 2.0 — http://www.apache.org/licenses/LICENSE-2.0.txt
+  未发现名称匹配的内嵌许可或 NOTICE 文件
+
+androidx.core:core-ktx:1.19.0
+  POM: The Apache Software License, Version 2.0 — http://www.apache.org/licenses/LICENSE-2.0.txt
+  META-INF/androidx/core/core-ktx/LICENSE.txt -> ONNX-Runtime-LICENSE-1DS.txt
+
+androidx.core:core-viewtree:1.0.0
+  POM: The Apache Software License, Version 2.0 — http://www.apache.org/licenses/LICENSE-2.0.txt
+  META-INF/androidx/core/core-viewtree/LICENSE.txt -> ONNX-Runtime-LICENSE-1DS.txt
+
+androidx.core:core:1.19.0
+  POM: The Apache Software License, Version 2.0 — http://www.apache.org/licenses/LICENSE-2.0.txt
+  META-INF/androidx/core/core/LICENSE.txt -> ONNX-Runtime-LICENSE-1DS.txt
+
+androidx.customview:customview-poolingcontainer:1.0.0
+  POM: The Apache Software License, Version 2.0 — http://www.apache.org/licenses/LICENSE-2.0.txt
+  未发现名称匹配的内嵌许可或 NOTICE 文件
+
+androidx.emoji2:emoji2:1.7.0
+  POM: The Apache Software License, Version 2.0 — http://www.apache.org/licenses/LICENSE-2.0.txt
+  META-INF/androidx/emoji2/emoji2/LICENSE.txt -> ONNX-Runtime-LICENSE-1DS.txt
+
+androidx.graphics:graphics-path:1.1.0
+  POM: The Apache Software License, Version 2.0 — http://www.apache.org/licenses/LICENSE-2.0.txt
+  META-INF/androidx/graphics/graphics-path/LICENSE.txt -> ONNX-Runtime-LICENSE-1DS.txt
+
+androidx.graphics:graphics-shapes-android:1.1.0
+  POM: The Apache Software License, Version 2.0 — http://www.apache.org/licenses/LICENSE-2.0.txt
+  META-INF/androidx/graphics/graphics-shapes/LICENSE.txt -> ONNX-Runtime-LICENSE-1DS.txt
+
+androidx.interpolator:interpolator:1.0.0
+  POM: The Apache Software License, Version 2.0 — http://www.apache.org/licenses/LICENSE-2.0.txt
+  未发现名称匹配的内嵌许可或 NOTICE 文件
+
+androidx.lifecycle:lifecycle-common-java8:2.11.0
+  POM: The Apache Software License, Version 2.0 — http://www.apache.org/licenses/LICENSE-2.0.txt
+  META-INF/androidx/lifecycle/lifecycle-common-java8/LICENSE.txt -> ONNX-Runtime-LICENSE-1DS.txt
+
+androidx.lifecycle:lifecycle-common-jvm:2.11.0
+  POM: The Apache Software License, Version 2.0 — http://www.apache.org/licenses/LICENSE-2.0.txt
+  META-INF/androidx/lifecycle/lifecycle-common/LICENSE.txt -> ONNX-Runtime-LICENSE-1DS.txt
+
+androidx.lifecycle:lifecycle-livedata-core:2.11.0
+  POM: The Apache Software License, Version 2.0 — http://www.apache.org/licenses/LICENSE-2.0.txt
+  META-INF/androidx/lifecycle/lifecycle-livedata-core/LICENSE.txt -> ONNX-Runtime-LICENSE-1DS.txt
+
+androidx.lifecycle:lifecycle-process:2.11.0
+  POM: The Apache Software License, Version 2.0 — http://www.apache.org/licenses/LICENSE-2.0.txt
+  META-INF/androidx/lifecycle/lifecycle-process/LICENSE.txt -> ONNX-Runtime-LICENSE-1DS.txt
+
+androidx.lifecycle:lifecycle-runtime-android:2.11.0
+  POM: The Apache Software License, Version 2.0 — http://www.apache.org/licenses/LICENSE-2.0.txt
+  META-INF/androidx/lifecycle/lifecycle-runtime/LICENSE.txt -> ONNX-Runtime-LICENSE-1DS.txt
+
+androidx.lifecycle:lifecycle-runtime-compose-android:2.11.0
+  POM: The Apache Software License, Version 2.0 — http://www.apache.org/licenses/LICENSE-2.0.txt
+  META-INF/androidx/lifecycle/lifecycle-runtime-compose/LICENSE.txt -> ONNX-Runtime-LICENSE-1DS.txt
+
+androidx.lifecycle:lifecycle-runtime-ktx-android:2.11.0
+  POM: The Apache Software License, Version 2.0 — http://www.apache.org/licenses/LICENSE-2.0.txt
+  META-INF/androidx/lifecycle/lifecycle-runtime-ktx/LICENSE.txt -> ONNX-Runtime-LICENSE-1DS.txt
+
+androidx.lifecycle:lifecycle-viewmodel-android:2.11.0
+  POM: The Apache Software License, Version 2.0 — http://www.apache.org/licenses/LICENSE-2.0.txt
+  META-INF/androidx/lifecycle/lifecycle-viewmodel/LICENSE.txt -> ONNX-Runtime-LICENSE-1DS.txt
+
+androidx.lifecycle:lifecycle-viewmodel-compose-android:2.11.0
+  POM: The Apache Software License, Version 2.0 — http://www.apache.org/licenses/LICENSE-2.0.txt
+  META-INF/androidx/lifecycle/lifecycle-viewmodel-compose/LICENSE.txt -> ONNX-Runtime-LICENSE-1DS.txt
+
+androidx.lifecycle:lifecycle-viewmodel-ktx:2.11.0
+  POM: The Apache Software License, Version 2.0 — http://www.apache.org/licenses/LICENSE-2.0.txt
+  META-INF/androidx/lifecycle/lifecycle-viewmodel-ktx/LICENSE.txt -> ONNX-Runtime-LICENSE-1DS.txt
+
+androidx.lifecycle:lifecycle-viewmodel-navigation3-android:2.11.0
+  POM: The Apache Software License, Version 2.0 — http://www.apache.org/licenses/LICENSE-2.0.txt
+  META-INF/androidx/lifecycle/lifecycle-viewmodel-navigation3/LICENSE.txt -> ONNX-Runtime-LICENSE-1DS.txt
+
+androidx.lifecycle:lifecycle-viewmodel-savedstate-android:2.11.0
+  POM: The Apache Software License, Version 2.0 — http://www.apache.org/licenses/LICENSE-2.0.txt
+  META-INF/androidx/lifecycle/lifecycle-viewmodel-savedstate/LICENSE.txt -> ONNX-Runtime-LICENSE-1DS.txt
+
+androidx.navigation3:navigation3-runtime-android:1.1.4
+  POM: 未见该构件 POM 直接声明（可能继承或另附）
+  META-INF/androidx/navigation3/navigation3-runtime/LICENSE.txt -> ONNX-Runtime-LICENSE-1DS.txt
+
+androidx.navigationevent:navigationevent-android:1.2.0
+  POM: The Apache Software License, Version 2.0 — http://www.apache.org/licenses/LICENSE-2.0.txt
+  META-INF/androidx/navigationevent/navigationevent/LICENSE.txt -> ONNX-Runtime-LICENSE-1DS.txt
+
+androidx.navigationevent:navigationevent-compose-android:1.2.0
+  POM: The Apache Software License, Version 2.0 — http://www.apache.org/licenses/LICENSE-2.0.txt
+  META-INF/androidx/navigationevent/navigationevent-compose/LICENSE.txt -> ONNX-Runtime-LICENSE-1DS.txt
+
+androidx.profileinstaller:profileinstaller:1.4.0
+  POM: The Apache Software License, Version 2.0 — http://www.apache.org/licenses/LICENSE-2.0.txt
+  META-INF/androidx/profileinstaller/profileinstaller/LICENSE.txt -> ONNX-Runtime-LICENSE-1DS.txt
+
+androidx.savedstate:savedstate-android:1.5.0
+  POM: The Apache Software License, Version 2.0 — http://www.apache.org/licenses/LICENSE-2.0.txt
+  META-INF/androidx/savedstate/savedstate/LICENSE.txt -> ONNX-Runtime-LICENSE-1DS.txt
+
+androidx.savedstate:savedstate-compose-android:1.5.0
+  POM: The Apache Software License, Version 2.0 — http://www.apache.org/licenses/LICENSE-2.0.txt
+  META-INF/androidx/savedstate/savedstate-compose/LICENSE.txt -> ONNX-Runtime-LICENSE-1DS.txt
+
+androidx.savedstate:savedstate-ktx:1.5.0
+  POM: The Apache Software License, Version 2.0 — http://www.apache.org/licenses/LICENSE-2.0.txt
+  META-INF/androidx/savedstate/savedstate-ktx/LICENSE.txt -> ONNX-Runtime-LICENSE-1DS.txt
+
+androidx.startup:startup-runtime:1.2.0
+  POM: The Apache Software License, Version 2.0 — http://www.apache.org/licenses/LICENSE-2.0.txt
+  META-INF/androidx/startup/startup-runtime/LICENSE.txt -> ONNX-Runtime-LICENSE-1DS.txt
+
+androidx.tracing:tracing:1.2.0
+  POM: The Apache Software License, Version 2.0 — http://www.apache.org/licenses/LICENSE-2.0.txt
+  未发现名称匹配的内嵌许可或 NOTICE 文件
+
+androidx.versionedparcelable:versionedparcelable:1.1.1
+  POM: The Apache Software License, Version 2.0 — http://www.apache.org/licenses/LICENSE-2.0.txt
+  未发现名称匹配的内嵌许可或 NOTICE 文件
+
+androidx.webkit:webkit:1.16.0
+  POM: The Apache Software License, Version 2.0 — http://www.apache.org/licenses/LICENSE-2.0.txt
+  META-INF/androidx/webkit/webkit/LICENSE.txt -> ONNX-Runtime-LICENSE-1DS.txt
+
+androidx.window:window-core-android:1.5.0
+  POM: The Apache Software License, Version 2.0 — http://www.apache.org/licenses/LICENSE-2.0.txt
+  META-INF/androidx/window/window-core/LICENSE.txt -> ONNX-Runtime-LICENSE-1DS.txt
+
+androidx.window:window:1.5.0
+  POM: The Apache Software License, Version 2.0 — http://www.apache.org/licenses/LICENSE-2.0.txt
+  META-INF/androidx/window/window/LICENSE.txt -> ONNX-Runtime-LICENSE-1DS.txt
+
+com.google.guava:listenablefuture:1.0
+  POM: 未见该构件 POM 直接声明（可能继承或另附）
+  未发现名称匹配的内嵌许可或 NOTICE 文件
+
+com.materialkolor:material-color-utilities-android:6.1.0
+  POM: Apache License, Version 2.0 (upstream Material Color Utilities) — https://www.apache.org/licenses/LICENSE-2.0; The MIT License — https://github.com/jordond/materialkolor/blob/master/LICENSE
+  META-INF/LICENSE-MaterialKolor -> MaterialKolor-LICENSE.txt
+  META-INF/LICENSE-material-color-utilities -> ../Google-Material-Color-Utilities-LICENSE.txt
+
+com.microsoft.onnxruntime:onnxruntime-android:1.32.0
+  POM: 未见该构件 POM 直接声明（可能继承或另附）
+  classes.jar!/META-INF/LICENSE-1DS -> AndroidX-Compose-LICENSE.txt
+
+com.qualcomm.qti:onnxruntime-android-qnn:2.9.0
+  POM: MIT License — https://opensource.org/licenses/MIT
+  未发现名称匹配的内嵌许可或 NOTICE 文件
+
+com.qualcomm.qti:qnn-runtime:2.53.0
+  POM: Qualcomm AI Hub Model License — https://softwarecenter.qualcomm.com/api/download/software/licenses/ai_model_hub/v1/LICENSE.pdf
+  LICENSE.pdf -> 查原始 AAR 的 LICENSE.pdf
+  NOTICE.txt -> ../Qualcomm-QNN-NOTICE.txt
+
+com.squareup.okhttp3:okhttp-android:5.3.2
+  POM: The Apache Software License, Version 2.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
+  未发现名称匹配的内嵌许可或 NOTICE 文件
+
+com.squareup.okio:okio-jvm:3.16.4
+  POM: The Apache Software License, Version 2.0 — http://www.apache.org/licenses/LICENSE-2.0.txt
+  未发现名称匹配的内嵌许可或 NOTICE 文件
+
+dev.drewhamilton.poko:poko-annotations-jvm:0.23.2
+  POM: The Apache Software License, Version 2.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
+  未发现名称匹配的内嵌许可或 NOTICE 文件
+
+org.commonmark:commonmark-ext-autolink:0.28.0
+  POM: 未见该构件 POM 直接声明（可能继承或另附）
+  META-INF/LICENSE.txt -> CommonMark-LICENSE.txt
+
+org.commonmark:commonmark-ext-gfm-strikethrough:0.28.0
+  POM: 未见该构件 POM 直接声明（可能继承或另附）
+  META-INF/LICENSE.txt -> CommonMark-LICENSE.txt
+
+org.commonmark:commonmark-ext-gfm-tables:0.28.0
+  POM: 未见该构件 POM 直接声明（可能继承或另附）
+  META-INF/LICENSE.txt -> CommonMark-LICENSE.txt
+
+org.commonmark:commonmark-ext-task-list-items:0.28.0
+  POM: 未见该构件 POM 直接声明（可能继承或另附）
+  META-INF/LICENSE.txt -> CommonMark-LICENSE.txt
+
+org.commonmark:commonmark:0.28.0
+  POM: BSD-2-Clause — https://opensource.org/licenses/BSD-2-Clause
+  META-INF/LICENSE.txt -> CommonMark-LICENSE.txt
+
+org.jetbrains.androidx.lifecycle:lifecycle-common-jvm:2.11.0
+  POM: The Apache Software License, Version 2.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
+  META-INF/org/jetbrains/androidx/lifecycle/lifecycle-common/LICENSE.txt -> ONNX-Runtime-LICENSE-1DS.txt
+
+org.jetbrains.androidx.lifecycle:lifecycle-runtime-android:2.11.0
+  POM: The Apache Software License, Version 2.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
+  META-INF/org/jetbrains/androidx/lifecycle/lifecycle-runtime/LICENSE.txt -> ONNX-Runtime-LICENSE-1DS.txt
+
+org.jetbrains.androidx.lifecycle:lifecycle-runtime-compose-android:2.11.0
+  POM: The Apache Software License, Version 2.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
+  META-INF/org/jetbrains/androidx/lifecycle/lifecycle-runtime-compose/LICENSE.txt -> ONNX-Runtime-LICENSE-1DS.txt
+
+org.jetbrains.compose.animation:animation-android:1.13.0
+  POM: The Apache Software License, Version 2.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
+  META-INF/org/jetbrains/compose/animation/animation/LICENSE.txt -> ONNX-Runtime-LICENSE-1DS.txt
+
+org.jetbrains.compose.animation:animation-core-android:1.13.0
+  POM: The Apache Software License, Version 2.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
+  META-INF/org/jetbrains/compose/animation/animation-core/LICENSE.txt -> ONNX-Runtime-LICENSE-1DS.txt
+
+org.jetbrains.compose.foundation:foundation-android:1.13.0
+  POM: The Apache Software License, Version 2.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
+  META-INF/org/jetbrains/compose/foundation/foundation/LICENSE.txt -> ONNX-Runtime-LICENSE-1DS.txt
+
+org.jetbrains.compose.foundation:foundation-layout-android:1.13.0
+  POM: The Apache Software License, Version 2.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
+  META-INF/org/jetbrains/compose/foundation/foundation-layout/LICENSE.txt -> ONNX-Runtime-LICENSE-1DS.txt
+
+org.jetbrains.compose.material3:material3-window-size-class-android:1.13.0
+  POM: The Apache Software License, Version 2.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
+  META-INF/org/jetbrains/compose/material3/material3-window-size-class/LICENSE.txt -> ONNX-Runtime-LICENSE-1DS.txt
+
+org.jetbrains.compose.runtime:runtime-android:1.13.0
+  POM: The Apache Software License, Version 2.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
+  META-INF/org/jetbrains/compose/runtime/runtime/LICENSE.txt -> ONNX-Runtime-LICENSE-1DS.txt
+
+org.jetbrains.compose.runtime:runtime-saveable-android:1.13.0
+  POM: The Apache Software License, Version 2.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
+  META-INF/org/jetbrains/compose/runtime/runtime-saveable/LICENSE.txt -> ONNX-Runtime-LICENSE-1DS.txt
+
+org.jetbrains.compose.ui:ui-android:1.13.0
+  POM: The Apache Software License, Version 2.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
+  META-INF/org/jetbrains/compose/ui/ui/LICENSE.txt -> ONNX-Runtime-LICENSE-1DS.txt
+
+org.jetbrains.compose.ui:ui-geometry-android:1.13.0
+  POM: The Apache Software License, Version 2.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
+  META-INF/org/jetbrains/compose/ui/ui-geometry/LICENSE.txt -> ONNX-Runtime-LICENSE-1DS.txt
+
+org.jetbrains.compose.ui:ui-graphics-android:1.13.0
+  POM: The Apache Software License, Version 2.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
+  META-INF/org/jetbrains/compose/ui/ui-graphics/LICENSE.txt -> ONNX-Runtime-LICENSE-1DS.txt
+
+org.jetbrains.compose.ui:ui-text-android:1.13.0
+  POM: The Apache Software License, Version 2.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
+  META-INF/org/jetbrains/compose/ui/ui-text/LICENSE.txt -> ONNX-Runtime-LICENSE-1DS.txt
+
+org.jetbrains.compose.ui:ui-unit-android:1.13.0
+  POM: The Apache Software License, Version 2.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
+  META-INF/org/jetbrains/compose/ui/ui-unit/LICENSE.txt -> ONNX-Runtime-LICENSE-1DS.txt
+
+org.jetbrains.compose.ui:ui-util-android:1.13.0
+  POM: The Apache Software License, Version 2.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
+  META-INF/org/jetbrains/compose/ui/ui-util/LICENSE.txt -> ONNX-Runtime-LICENSE-1DS.txt
+
+org.jetbrains.kotlin:kotlin-parcelize-runtime:2.4.0
+  POM: Apache-2.0 — http://www.apache.org/licenses/LICENSE-2.0.txt
+  未发现名称匹配的内嵌许可或 NOTICE 文件
+
+org.jetbrains.kotlin:kotlin-stdlib:2.5.0
+  POM: Apache-2.0 — http://www.apache.org/licenses/LICENSE-2.0.txt
+  未发现名称匹配的内嵌许可或 NOTICE 文件
+
+org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0
+  POM: Apache-2.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
+  未发现名称匹配的内嵌许可或 NOTICE 文件
+
+org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.11.0
+  POM: Apache-2.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
+  未发现名称匹配的内嵌许可或 NOTICE 文件
+
+org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.7.3
+  POM: The Apache Software License, Version 2.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
+  未发现名称匹配的内嵌许可或 NOTICE 文件
+
+org.jetbrains:annotations:23.0.0
+  POM: The Apache Software License, Version 2.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
+  未发现名称匹配的内嵌许可或 NOTICE 文件
+
+org.jspecify:jspecify:1.0.0
+  POM: The Apache License, Version 2.0 — http://www.apache.org/licenses/LICENSE-2.0.txt
+  未发现名称匹配的内嵌许可或 NOTICE 文件
+
+org.lsposed.hiddenapibypass:hiddenapibypass:6.1
+  POM: The Apache Software License, Version 2.0 — http://www.apache.org/licenses/LICENSE-2.0.txt
+  未发现名称匹配的内嵌许可或 NOTICE 文件
+
+org.nibor.autolink:autolink:0.12.0
+  POM: MIT License — http://www.opensource.org/licenses/mit-license.php
+  未发现名称匹配的内嵌许可或 NOTICE 文件
+
+top.yukonga.miuix.kmp:miuix-blur-android:0.9.5-rc06
+  POM: The Apache Software License, Version 2.0 — https://github.com/compose-miuix-ui/miuix/blob/main/LICENSE
+  未发现名称匹配的内嵌许可或 NOTICE 文件
+
+top.yukonga.miuix.kmp:miuix-core-android:0.9.5-rc06
+  POM: The Apache Software License, Version 2.0 — https://github.com/compose-miuix-ui/miuix/blob/main/LICENSE
+  未发现名称匹配的内嵌许可或 NOTICE 文件
+
+top.yukonga.miuix.kmp:miuix-glass-android:0.9.5-rc06
+  POM: The Apache Software License, Version 2.0 — https://github.com/compose-miuix-ui/miuix/blob/main/LICENSE
+  未发现名称匹配的内嵌许可或 NOTICE 文件
+
+top.yukonga.miuix.kmp:miuix-icons-symbol-android:0.9.5-rc06
+  POM: The Apache Software License, Version 2.0 — https://github.com/compose-miuix-ui/miuix/blob/main/LICENSE
+  未发现名称匹配的内嵌许可或 NOTICE 文件
+
+top.yukonga.miuix.kmp:miuix-material-android:0.9.5-rc06
+  POM: The Apache Software License, Version 2.0 — https://github.com/compose-miuix-ui/miuix/blob/main/LICENSE
+  未发现名称匹配的内嵌许可或 NOTICE 文件
+
+top.yukonga.miuix.kmp:miuix-navigation3-ui-android:0.9.3
+  POM: 未见该构件 POM 直接声明（可能继承或另附）
+  未发现名称匹配的内嵌许可或 NOTICE 文件
+
+top.yukonga.miuix.kmp:miuix-preference-android:0.9.5-rc06
+  POM: The Apache Software License, Version 2.0 — https://github.com/compose-miuix-ui/miuix/blob/main/LICENSE
+  未发现名称匹配的内嵌许可或 NOTICE 文件
+
+top.yukonga.miuix.kmp:miuix-squircle-android:0.9.5-rc06
+  POM: The Apache Software License, Version 2.0 — https://github.com/compose-miuix-ui/miuix/blob/main/LICENSE
+  未发现名称匹配的内嵌许可或 NOTICE 文件
+
+top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc06
+  POM: The Apache Software License, Version 2.0 — https://github.com/compose-miuix-ui/miuix/blob/main/LICENSE
+  未发现名称匹配的内嵌许可或 NOTICE 文件

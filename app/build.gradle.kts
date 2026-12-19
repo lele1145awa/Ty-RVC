@@ -80,8 +80,8 @@ android {
         applicationId = "com.tyrvc.mma"
         minSdk = androidMinSdkVersion
         targetSdk = androidTargetSdkVersion
-        versionCode = 100295
-        versionName = "a0.1.0"
+        versionCode = 100296
+        versionName = "a0.1.1"
 
         // 目标设备 (8+ Gen 1 及以上) 全为 arm64, 只打包 arm64-v8a, 避免多 ABI 膨胀
         ndk {

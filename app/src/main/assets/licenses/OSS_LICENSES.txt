@@ -1,19 +1,23 @@
-第三方开源组件与许可证清单 (OSS Licenses / NOTICE)
+第三方许可证清单 (OSS Licenses / NOTICE)
 ====================================================
 本文件随应用分发, 与各许可证全文 (同目录) 一并构成本应用的开源合规文本。
-项目引用页的「第三方许可证全文」条目即指本文件与同目录全文。
 项目本体许可: GPL-3.0 (与 GPL-3.0 全文见 GPL-3.0.txt)。
-版权提示: MIT/BSD/Apache-2.0 各件的版权声明以各仓库 LICENSE 原文为准, 已随各条目
-标注来源与版权行; 分发时本文件与四份全文一并附带即满足各许可的署名/文本义务。
+各组件的许可范围以其上游许可与版权声明为准。本清单不替代原始许可或通知。
+
+[Ty RVC 对应源码]
+Ty RVC 源码仓库: https://github.com/lele1145awa/Ty-RVC
+通过 GitHub Releases 获取 APK 时，请以该发布页标明的源码标签或提交为准；
+发布者须在 APK 下载处提供对应源码及必要的构建材料。
 
 [逐字移植代码]
 1. MicMask (PthConvert / pthkit)
    来源: https://github.com/Taocrypt/MicMask
-   用途: engine/pthkit/{PthImport,MiniZip,PthConverter}.kt (逐字移植, 已改名/去其日志器)
-         + assets/pthkit.zip (0 初始化器转换模板, 无权重无音色内容)
+   用途: engine/pthkit/PthImport.kt、MiniZip.kt、PthConverter.kt 与 assets/pthkit.zip。
+   修改摘要: 迁入本项目包名，适配文件输入输出、转换模板和日志接口。
+   cal.bin 与 MicMask 提交 7026474904c74df3820c59cfe0a16a2235556468 的公开模板内
+   同名文件 SHA-256 一致；这不代表整个模板包未修改。
    许可: GNU GPL v3 — 全文见 GPL-3.0.txt
-   版权: 见各移植文件头部出处声明; 修改标记: 移植文件头部注明移植与改动日期。
-   本应用整体以 GPL-3.0 发布, 与该许可相容。
+   版权与修改说明: 见移植文件头部。
 
 [随包二进制]
 2. ONNX Runtime Android (含 libonnxruntime.so)
@@ -21,8 +25,9 @@
    许可: MIT — 全文见 MIT.txt
    版权: Copyright (c) Microsoft Corporation
 3. ONNX Runtime QNN EP (Execution Provider)
-   来源: https://github.com/onnxruntime/onnxruntime-qnn
-   许可: MIT — 全文见 MIT.txt
+    来源: https://github.com/onnxruntime/onnxruntime-qnn
+    许可: MIT — 全文见 MIT.txt
+   版权: Qualcomm Technologies, Inc. and/or its subsidiaries；Microsoft Corporation。
 
 [算法参考 / 重实现]
 4. RVC (Retrieval-based Voice Conversion WebUI)
@@ -31,7 +36,7 @@
    许可: MIT — 全文见 MIT.txt
 4b. mobile-rvc
    来源: https://github.com/nasuiyile/mobile-rvc
-   用途: .pth 手机端导入思路参考 (engine/pthkit 自有实现, 无代码引入)
+   用途: .pth 手机端导入参考，未从 mobile-rvc 引入代码。
    许可: MIT — 全文见 MIT.txt
 
 [库依赖 (编译进 APK)]
@@ -47,7 +52,6 @@
    来源: https://github.com/androidx/androidx / https://developer.android.com
          / https://github.com/JetBrains
    许可: Apache-2.0 — 全文见 Apache-2.0.txt
-   (Android 平台基础 = AOSP, 见条 10; round517 项目引用页补 AndroidX / AOSP 条目)
 7. okhttp
    来源: https://github.com/square/okhttp
    许可: Apache-2.0 — 全文见 Apache-2.0.txt
@@ -73,39 +77,43 @@
 
 [资产 / 设计]
 11. WebView markdown 展示资产 (assets/webview/*)
-    来源: 随 KernelSU Style UI Kit 模板工程 (GPL-3.0) 引入, 无独立许可头;
-          由本项目 GPL-3.0 整体覆盖。
+     来源: 随 KernelSU Style UI Kit 模板工程 (GPL-3.0) 引入；单独标注的第三方资源见对应条目。
 12. Material Design 3 设计规范
     来源: https://m3.material.io
-    许可: CC-BY-4.0 — 仅设计规范参考, 未复制受版权素材; 归属标注于此。
+     许可: CC-BY-4.0 — 仅参考设计规范，未复制或修改原素材。
 12b. 感谢名单头像 (res/drawable-nodpi/avatar_thanks_*.jpg)
     来源: 感谢名单本人提供并同意使用; 肖像权与图片权利归各本人所有。
 11b. Primer github-syntax 高亮主题 (assets/webview/syntax_light.css / syntax_dark.css)
-    ⚠ round490 复查补漏: 文件头注释明确来自 primer 语法高亮仓库 (dark 为同族主题,
-    注释同样保留于文件头), 不属条11"无独立许可头"范畴 — 单列登记。
-    来源: https://github.com/primer/github-syntax-light
+     来源: https://github.com/primer/github-syntax-light
     许可: MIT — 全文见 MIT.txt
 13. KernelSU Manager — 界面风格与实现参考。
-    ⚠ 修正 (round473 合规复查): 自 0.0.227 起悬浮底栏 (ui/component/FloatingBottomBar.kt)
-    以其 Apache-2.0 改编件 (源自 compose-miuix-ui example) 为基底再移植, 双署名链
-    保留于文件头; KernelSU 本体为 GPL-2.0, 与本项目无代码组合关系。
+     悬浮底栏 (ui/component/FloatingBottomBar.kt) 从 KernelSU Manager 的实现移植后调整；
+     上游文件头注明其改编自 compose-miuix-ui 示例 (Apache-2.0)。该标注描述原组件来源，
+     不视为对 KernelSU Manager 后续修改另行授予 Apache-2.0 许可。上游标注保留于文件头部。
 14. Qualcomm QNN / AI Engine Direct SDK — 高通专有许可。
-    ⚠ 实况 (round391 合规复查修正; round529 升级同步): 本应用【随包分发】其运行库 —
-    APK lib/arm64-v8a/ 含 20 个 QNN 运行库 (libQnnHtp/Dsp/Gpu/System 及
-    V66/V68/V69/V73/V75/V79/V81/V85 各代 Skel/Stub), 由依赖
-    com.qualcomm.qti:qnn-runtime:2.53.0 与 onnxruntime-android-qnn:2.9.0 带入
-    (V85 = 骁龙 8 Elite Gen6 档)。
-     再分发按 Qualcomm AI Stack License 执行；依赖附带的原始 Notice 见 Qualcomm-QNN-NOTICE.txt。
-15. material-color-utilities (com.materialkolor 发行)
-    来源: https://github.com/jordond/MaterialKolor
-    许可: MIT — 全文见 MIT.txt (POM license 核实)
+     APK 内的原生库由 com.qualcomm.qti:qnn-runtime:2.53.0 与
+     onnxruntime-android-qnn:2.9.0 依赖引入。应用进程通过 ONNX Runtime 动态注册
+     libonnxruntime_providers_qnn.so 以使用 QNN/HTP；不是独立 APK 或进程。
+     专有运行库适用 Qualcomm AI Stack License；原始通知见 Qualcomm-QNN-NOTICE.txt。
+     本条说明打包与加载方式，不构成对 GPL 例外或组合分发许可的认定。
+15. MaterialKolor / material-color-utilities 6.1.0
+     来源: https://github.com/jordond/MaterialKolor
+     MaterialKolor 项目许可: MIT — 全文见 MIT.txt；Copyright (c) 2026 Jordon de Hoog。
+     所用颜色引擎由 Google material-color-utilities 源码生成，代码适用 Apache-2.0。
+     上游: https://github.com/material-foundation/material-color-utilities/tree/0f07b68759989d4e065b806229daba6ad000695d
+     Google 上游许可及版权见 Google-Material-Color-Utilities-LICENSE.txt。
     用途: 主题色彩工具 (miuix 传递依赖, 直接声明)
 16. TorchFCPE (FCPE 基频提取, CNChTu/FCPE)
     来源: https://github.com/CNChTu/FCPE
     许可: MIT — 全文见 MIT.txt
      版权: Copyright (c) 2023 CN_ChiTu。
-     用途: 内置基频提取模型 fcpe_c_v001，经 tools/fcpe 转换为 ONNX/fp16。
-           仓库许可证及权重的具体分发范围应按上游发布记录核验。
+     用途: 内置基频提取模型 fcpe_c_v001，由上游权重转换为 ONNX/FP16。
+     原始权重与上游提交 819765c8db719c457f53aaee3238879ab98ed0cd 中的对象一致；
+     该提交附有 MIT 许可证。权重与转换版记录见源码仓库 docs/third-party-provenance.md。
 
 ———————————————————————————————————————————————
-本清单与 About→开源许可 界面一致; 若有遗漏以许可证全文与各源文件头部声明为准。
+[随附许可和通知]
+GPL-3.0.txt、MIT.txt、Apache-2.0.txt、BSD-2-Clause.txt、
+Google-Material-Color-Utilities-LICENSE.txt、Qualcomm-QNN-NOTICE.txt。
+Release 运行时依赖构件内附的许可与通知见 runtime-notices/INDEX.txt；
+未在构件内找到原文的条目仍应按相应上游许可核查。
