@@ -29,7 +29,7 @@ fun fp16LabelRes(value: String): Int = when (value) {
 @Immutable
 data class InferenceUiState(
     val chunkT: Int = 256,
-    val backend: String = "htp", // round530 (用户: 默认 NPU, 不支持自动回退 CPU; round316 曾默认 cpu)
+    val backend: String = "cpu",
     val fp16: String = "",
     val burst: Boolean = true,
     val outputSampleRate: Int = 0,

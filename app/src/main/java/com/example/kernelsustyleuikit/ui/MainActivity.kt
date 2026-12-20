@@ -115,6 +115,7 @@ class MainActivity : ComponentActivity() {
 
             // 首次运行 OOBE (round329): 未完成→全屏向导; 老安装(disclaimer_accepted)经迁移跳过
             val settingsRepo = remember { SettingsRepositoryImpl() }
+            val checkUpdateAtLaunch = remember { settingsRepo.oobeCompleted && settingsRepo.checkUpdate }
             var oobeDone by remember { mutableStateOf(settingsRepo.oobeCompleted) }
             // 步骤提升到 TemplateTheme 之外: 外观切换会重建主题子树, remember 放里面会被重置
             var oobeStep by remember { mutableIntStateOf(0) }
@@ -194,6 +195,13 @@ class MainActivity : ComponentActivity() {
                                 // round520: RVC 设置父子页 — 四分类子页
                                 entry<Route.RvcModels> { RvcModelsScreen() }
                                 entry<Route.RvcParams> { RvcParamsScreen() }
+                                entry<Route.QnnConsent> {
+                                    com.example.kernelsustyleuikit.ui.component.dialog.QnnConsentContent(
+                                        miuix = true,
+                                        onDismiss = { navigator.pop() },
+                                        onInstalled = { settingsRepo.inferBackend = "htp"; navigator.pop() },
+                                    )
+                                }
                                 entry<Route.RvcOutput> { RvcOutputScreen() }
                                 entry<Route.RvcAdvanced> { RvcAdvancedScreen() }
                                 entry<Route.Convert> { ConvertScreen() }
@@ -213,6 +221,7 @@ class MainActivity : ComponentActivity() {
                             onExit = { finish() },
                         )
                     } else {
+                        com.example.kernelsustyleuikit.ui.component.dialog.StartupUpdateNotice(checkUpdateAtLaunch)
                         androidx.compose.foundation.layout.Box(
                             modifier = Modifier.fillMaxSize(),
                         ) {

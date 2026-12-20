@@ -29,13 +29,13 @@ class InferenceViewModelTest {
     fun defaultsMatchSpec() {
         val s = InferenceViewModel().uiState.value
         assertEquals(256, s.chunkT)
-        assertEquals("htp", s.backend) // round530 (用户: 默认 NPU, 不支持自动回退 CPU)
+        assertEquals("cpu", s.backend)
         assertEquals("", s.fp16)
         assertTrue(s.burst)
         assertEquals(0, s.outputSampleRate)
         // UI index 映射
         assertEquals(1, s.chunkTIndex)      // [128,256,512]
-        assertEquals(1, s.backendIndex)     // ["cpu","htp"] — round530 默认 htp 首位后移
+        assertEquals(0, s.backendIndex)
         assertEquals(0, s.fp16Index)        // ["","1","0"]
         assertEquals(0, s.outputSrIndex)    // [0,16000,...]
         // round520 (设置项补齐): 响度跟随/线程数/变调/边缘填充/提取后释放 默认锁

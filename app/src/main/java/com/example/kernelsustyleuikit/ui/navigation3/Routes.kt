@@ -76,6 +76,10 @@ sealed interface Route : NavKey, Parcelable {
 
     @Parcelize
     @Serializable
+    data object QnnConsent : Route
+
+    @Parcelize
+    @Serializable
     data object RvcOutput : Route
 
     @Parcelize
@@ -100,7 +104,7 @@ sealed interface Route : NavKey, Parcelable {
             listOf(
                 Main, Home, Settings, About, Licenses, Thanks, Terms, Privacy,
                 ColorPalette, Models, RvcSettings, RvcModels, RvcParams, RvcOutput,
-                RvcAdvanced, Convert, Permissions,
+                RvcAdvanced, QnnConsent, Convert, Permissions,
             )
         }
     }

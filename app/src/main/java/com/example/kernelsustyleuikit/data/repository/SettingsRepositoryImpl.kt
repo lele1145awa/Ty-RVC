@@ -99,9 +99,14 @@ class SettingsRepositoryImpl : SettingsRepository {
         get() = prefs.getBoolean("live_prefer_stability", false)
         set(value) = prefs.edit { putBoolean("live_prefer_stability", value) }
 
-    /** 后端: "htp"(NPU, 默认, round530 用户: "反正不支持会回退") | "cpu" — HTP 不可用自动回退 CPU */
+    /** 默认 CPU；HTP 不可用时回退 CPU。 */
     override var inferBackend: String
-        get() = prefs.getString("infer_backend", "htp") ?: "htp"
+        get() {
+            val saved = prefs.getString("infer_backend", "cpu") ?: "cpu"
+            return if (saved == "htp" &&
+                com.example.kernelsustyleuikit.engine.QnnRuntimePack.readyDir(templateApp) == null
+            ) "cpu" else saved
+        }
         set(value) = prefs.edit { putString("infer_backend", value) }
 
     /** fp16: ""=默认(不传键) | "1"=强制开 | "0"=强制关 (0.0.32 实测传键可能有性能代价, 默认不传) */

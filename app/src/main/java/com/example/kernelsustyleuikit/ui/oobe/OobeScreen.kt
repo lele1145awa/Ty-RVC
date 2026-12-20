@@ -77,8 +77,8 @@ import top.yukonga.miuix.kmp.theme.MiuixTheme
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
-/** 用户协议/隐私政策阅读锁秒数 (round521 用户插话: 5s→15s, 进页即计时) */
-const val DISCLAIMER_LOCK_SECONDS = 15
+/** 用户协议和隐私政策：进页即计时，仍须滑到底并勾选。 */
+const val DISCLAIMER_LOCK_SECONDS = 5
 
 // OOBE 七步 (round518 用户: 用户协议后再加隐私政策页): 欢迎→用户协议→隐私政策→
 // 权限→模型导入→外观→完成
@@ -86,9 +86,10 @@ private const val STEP_WELCOME = 0
 private const val STEP_DISCLAIMER = 1
 private const val STEP_PRIVACY = 2
 private const val STEP_PERMISSION = 3
-private const val STEP_MODEL = 4
-private const val STEP_APPEARANCE = 5
-private const val STEP_DONE = 6
+internal const val STEP_MODEL = 4
+internal const val STEP_APPEARANCE = 5
+internal const val STEP_QNN_CONSENT = 6
+private const val STEP_DONE = 7
 private const val STEP_COUNT = 7
 
 /** 欢迎页圆钮锚点 (root 坐标) — 箭头放大转场的圆心 (round337) */
@@ -118,6 +119,7 @@ data class OobeUiState(
     val importing: Boolean = false,
     val importStage: String = "",
     val uiMode: UiMode,
+    val rvcBackend: String = "cpu",
 )
 
 /** OOBE 动作 (向导调) */
@@ -145,6 +147,8 @@ class OobeActions(
     val onAgreePrivacy: () -> Unit = {},
     /** round518: PrivacyPage 上报"已滑到底" */
     val onPrivacyBottomReached: () -> Unit = {},
+    val onSelectRvcBackend: (String) -> Unit = {},
+    val onQnnInstalled: () -> Unit = {},
 )
 
 /**
@@ -183,9 +187,7 @@ fun OobeScreen(
     // 标记 OOBE 进行中 (见 oobeCompleted 键的迁移语义)
     LaunchedEffect(Unit) { repo.oobeCompleted = false }
 
-    // round521 (用户插话: "阅读时间改成15s, 改成到了这个页就开始计时, 滑动到最底部
-    // 仍然保留") — 进协议/隐私页即倒计时; 滑到底仍是按钮可点门槛 (TermsPage/
-    // PrivacyPage 内 reachedBottom 门控), 进入两步时重置到底标记与锁
+    // 两个协议步骤各自计时，返回重进时重新检查阅读门槛。
     var termsBottomReached by remember { mutableStateOf(false) }
     var privacyBottomReached by remember { mutableStateOf(false) }
     LaunchedEffect(step) {
@@ -282,9 +284,10 @@ fun OobeScreen(
     val settingsVm = viewModel<SettingsViewModel>()
 
     BackHandler {
-        if (step > STEP_WELCOME) onStepChange(step - 1) else onExit()
+        if (step > STEP_WELCOME) onStepChange(if (step == STEP_DONE) STEP_APPEARANCE else step - 1) else onExit()
     }
 
+    var rvcBackend by remember { mutableStateOf(repo.inferBackend) }
     val state = OobeUiState(
         step = step,
         lockRemaining = lockRemaining,
@@ -300,6 +303,7 @@ fun OobeScreen(
         importing = importing,
         importStage = importStage,
         uiMode = LocalUiMode.current,
+        rvcBackend = rvcBackend,
     )
 
     // 箭头放大转场 (round337/338): 点击圆钮 → 黑钮放大成白屏(浅色)/黑屏(深色) → 切步,
@@ -381,7 +385,7 @@ fun OobeScreen(
         onBack = {
             if (step > STEP_WELCOME) {
                 if (step == STEP_DISCLAIMER) zoomPhase = 0 // 回欢迎页后重置, 可再次放大
-                onStepChange(step - 1)
+                onStepChange(if (step == STEP_DONE) STEP_APPEARANCE else step - 1)
             } else onExit()
         },
         onRequestMic = { micLauncher.launch(Manifest.permission.RECORD_AUDIO) },
@@ -418,6 +422,12 @@ fun OobeScreen(
             }
         },
         onContinuePermissions = { onStepChange(STEP_MODEL) },
+        onSelectRvcBackend = { backend ->
+            if (backend == "htp" && com.example.kernelsustyleuikit.engine.QnnRuntimePack.readyDir(context) == null) {
+                onStepChange(STEP_QNN_CONSENT)
+            } else { repo.inferBackend = backend; rvcBackend = backend }
+        },
+        onQnnInstalled = { repo.inferBackend = "htp"; rvcBackend = "htp"; onStepChange(STEP_APPEARANCE) },
         onImportModel = { slot ->
             pendingSlot = slot
             modelLauncher.launch(arrayOf("*/*"))

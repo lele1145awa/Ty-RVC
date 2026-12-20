@@ -94,21 +94,15 @@ fun SettingPagerMiuix(
                 overscrollEffect = null,
             ) {
                 item {
-                    // round519 (用户: "把设置页的检查更新卡片先隐藏了, 毕竟现在还没") —
-                    // 尚未开源发布, 检查更新指向模板上游会误报; 开源发布时恢复本卡片
-                    // Card(
-                    //     modifier = Modifier
-                    //         .padding(top = 12.dp)
-                    //         .fillMaxWidth(),
-                    // ) {
-                    //     SwitchPreference(
-                    //         title = stringResource(id = R.string.settings_check_update),
-                    //         summary = stringResource(id = R.string.settings_check_update_summary),
-                    //         startAction = { PreferenceIcon(Icons.Rounded.Update) },
-                    //         checked = uiState.checkUpdate,
-                    //         onCheckedChange = actions.onSetCheckUpdate
-                    //     )
-                    // }
+                    Card(modifier = Modifier.padding(top = 12.dp).fillMaxWidth()) {
+                        SwitchPreference(
+                            title = stringResource(R.string.settings_check_update),
+                            summary = stringResource(R.string.settings_check_update_summary),
+                            startAction = { PreferenceIcon(Icons.Rounded.Update) },
+                            checked = uiState.checkUpdate,
+                            onCheckedChange = actions.onSetCheckUpdate,
+                        )
+                    }
 
                     Card(
                         modifier = Modifier

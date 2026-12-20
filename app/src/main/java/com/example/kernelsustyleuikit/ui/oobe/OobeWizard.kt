@@ -77,7 +77,6 @@ import top.yukonga.miuix.kmp.basic.Card
 import top.yukonga.miuix.kmp.basic.CardDefaults
 import top.yukonga.miuix.kmp.basic.Checkbox
 import top.yukonga.miuix.kmp.basic.Icon
-import top.yukonga.miuix.kmp.basic.RadioButton
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.basic.TextButton
 import top.yukonga.miuix.kmp.blur.BlendColorEntry
@@ -93,7 +92,6 @@ import top.yukonga.miuix.kmp.icon.symbol.Notifications
 import top.yukonga.miuix.kmp.icon.symbol.Ok
 import top.yukonga.miuix.kmp.symbol.toImageVector
 import top.yukonga.miuix.kmp.theme.MiuixTheme
-import top.yukonga.miuix.kmp.utils.PressFeedbackType
 import top.yukonga.miuix.kmp.utils.SinkFeedback
 
 /**
@@ -115,8 +113,9 @@ fun OobeWizard(state: OobeUiState, actions: OobeActions) {
         1 -> TermsPage(state, actions)
         2 -> PrivacyPage(state, actions)
         3 -> PermissionPage(state, actions)
-        4 -> ModelImportPage(state, actions)
-        5 -> AppearancePage(state, actions)
+        STEP_MODEL -> ModelImportPage(state, actions)
+        STEP_APPEARANCE -> AppearancePage(state, actions)
+        STEP_QNN_CONSENT -> com.example.kernelsustyleuikit.ui.component.dialog.QnnConsentContent(true, actions.onBack, actions.onQnnInstalled)
         else -> CongratulationPage(actions)
     }
 }
@@ -382,6 +381,16 @@ private fun F0SourceInlineSelector(
     builtinSelected: Boolean,
     onSelect: (String) -> Unit,
 ) {
+    val builtIn = stringResource(R.string.f0_source_builtin)
+    val custom = stringResource(R.string.f0_source_custom)
+    OobeInlineSelector(stringResource(R.string.f0_source_title), if (builtinSelected) builtIn else custom) { close ->
+        F0OptionRow(builtIn, builtinSelected) { close(); onSelect("builtin") }
+        F0OptionRow(custom, !builtinSelected) { close(); onSelect("custom") }
+    }
+}
+
+@Composable
+private fun OobeInlineSelector(title: String, selection: String, summary: String? = null, options: @Composable (() -> Unit) -> Unit) {
     var expanded by remember { mutableStateOf(false) }
     Card(
         modifier = Modifier
@@ -407,16 +416,15 @@ private fun F0SourceInlineSelector(
             )
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
-                Text(text = stringResource(R.string.f0_source_title), fontSize = 16.sp)
+                Text(text = title, fontSize = 16.sp)
                 Text(
-                    text = if (builtinSelected) {
-                        stringResource(R.string.f0_source_builtin)
-                    } else {
-                        stringResource(R.string.f0_source_custom)
-                    },
+                    text = selection,
                     fontSize = 13.8.sp,
                     color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                 )
+                if (summary != null) {
+                    Text(text = summary, fontSize = 13.sp, color = MiuixTheme.colorScheme.onSurfaceVariantSummary)
+                }
             }
             Icon(
                 imageVector = MiuixIcons.Symbol.ChevronForward.toImageVector(),
@@ -430,29 +438,14 @@ private fun F0SourceInlineSelector(
             enter = expandVertically(expandFrom = Alignment.Top) + fadeIn(),
             exit = shrinkVertically(shrinkTowards = Alignment.Top) + fadeOut(),
         ) {
-            Column {
-                F0OptionRow(
-                    text = stringResource(R.string.f0_source_builtin),
-                    selected = builtinSelected,
-                ) {
-                    onSelect("builtin")
-                    expanded = false
-                }
-                F0OptionRow(
-                    text = stringResource(R.string.f0_source_custom),
-                    selected = !builtinSelected,
-                ) {
-                    onSelect("custom")
-                    expanded = false
-                }
-            }
+            Column { options { expanded = false } }
         }
     }
 }
 
 /** 内联选择的选项行 (选中态 = 主色 + 对勾) */
 @Composable
-private fun F0OptionRow(text: String, selected: Boolean, onClick: () -> Unit) {
+private fun F0OptionRow(text: String, selected: Boolean, summary: String? = null, onClick: () -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -460,12 +453,10 @@ private fun F0OptionRow(text: String, selected: Boolean, onClick: () -> Unit) {
             .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(
-            text = text,
-            fontSize = 14.sp,
-            color = if (selected) MiuixTheme.colorScheme.primary else MiuixTheme.colorScheme.onSurface,
-            modifier = Modifier.weight(1f),
-        )
+        Column(Modifier.weight(1f)) {
+            Text(text = text, fontSize = 14.sp, color = if (selected) MiuixTheme.colorScheme.primary else MiuixTheme.colorScheme.onSurface)
+            if (summary != null) Text(text = summary, fontSize = 13.sp, color = MiuixTheme.colorScheme.onSurfaceVariantSummary)
+        }
         if (selected) {
             Icon(
                 imageVector = MiuixIcons.Symbol.Ok.toImageVector(),
@@ -1078,55 +1069,13 @@ private fun AppearancePage(state: OobeUiState, actions: OobeActions) {
             }
         },
     ) {
-        ModeRow(
-            name = "Miuix",
-            desc = stringResource(R.string.oobe_mode_miuix_desc),
-            selected = state.uiMode == UiMode.Miuix,
-            onClick = { actions.onSelectUiMode(UiMode.Miuix) },
-        )
-        ModeRow(
-            name = "Material 3",
-            desc = stringResource(R.string.oobe_mode_m3_desc),
-            selected = state.uiMode == UiMode.Material,
-            onClick = { actions.onSelectUiMode(UiMode.Material) },
-        )
-        Spacer(Modifier.height(8.dp))
-    }
-}
-
-/** 单选条目 — provision_item_list_item_view + picker_btn_radio (RadioButton 尾置);
- *  round341 去说明; round398 用户: 恢复说明 (名称在上/描述在下, 截图同款双行) */
-@Composable
-private fun ModeRow(name: String, desc: String, selected: Boolean, onClick: () -> Unit) {
-    val colorScheme = MiuixTheme.colorScheme
-    Card(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(vertical = 4.dp),
-        colors = CardDefaults.defaultColors(
-            colorScheme.surfaceContainer,
-            colorScheme.onSurface,
-        ),
-        pressFeedbackType = PressFeedbackType.Sink, // miuix 0.9.5 选中按压反馈
-        onClick = onClick,
-    ) {
-        Row(
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = name,
-                    fontSize = 16.sp,
-                    color = if (selected) colorScheme.primary else colorScheme.onSurface,
-                )
-                Text(
-                    text = desc,
-                    fontSize = 13.sp,
-                    color = colorScheme.onSurfaceVariantSummary,
-                )
-            }
-            RadioButton(selected = selected, onClick = onClick)
+        OobeInlineSelector(stringResource(R.string.settings_ui_mode), if (state.uiMode == UiMode.Miuix) "Miuix" else "Material 3") { close ->
+            F0OptionRow("Miuix", state.uiMode == UiMode.Miuix, stringResource(R.string.oobe_mode_miuix_desc)) { close(); actions.onSelectUiMode(UiMode.Miuix) }
+            F0OptionRow("Material 3", state.uiMode == UiMode.Material, stringResource(R.string.oobe_mode_m3_desc)) { close(); actions.onSelectUiMode(UiMode.Material) }
+        }
+        OobeInlineSelector(stringResource(R.string.infer_backend), if (state.rvcBackend == "htp") "NPU" else "CPU", stringResource(R.string.infer_backend_summary)) { close ->
+            F0OptionRow("CPU", state.rvcBackend == "cpu") { close(); actions.onSelectRvcBackend("cpu") }
+            F0OptionRow("NPU", state.rvcBackend == "htp") { close(); actions.onSelectRvcBackend("htp") }
         }
     }
 }

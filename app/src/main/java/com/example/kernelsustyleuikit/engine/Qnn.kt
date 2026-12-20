@@ -3,6 +3,8 @@ package com.example.kernelsustyleuikit.engine
 import ai.onnxruntime.OrtEnvironment
 import ai.onnxruntime.OrtEpDevice
 import android.os.Build
+import com.example.kernelsustyleuikit.templateApp
+import java.io.File
 
 /**
  * QNN EP 注册与 provider options — 与探针 ProbeActivity 的 prepareQnnEp/buildEpOpts 等价。
@@ -36,17 +38,27 @@ object Qnn {
         cachedDevices?.let { return it }
         synchronized(this) {
             cachedDevices?.let { return it }
-            try {
-                env.registerExecutionProviderLibrary("QNNExecutionProvider", "libonnxruntime_providers_qnn.so")
-            } catch (_: Throwable) {
-                // 已注册或插件缺失 — 继续探测
+            val existing = runCatching { env.epDevices.filter { it.epName == "QNNExecutionProvider" } }.getOrDefault(emptyList())
+            if (existing.isEmpty()) {
+                val dir = runCatching { QnnRuntimePack.readyDir(templateApp) }.getOrNull() ?: return emptyList()
+                try {
+                    val vendor = android.system.Os.getenv("ADSP_LIBRARY_PATH").orEmpty()
+                    android.system.Os.setenv("ADSP_LIBRARY_PATH", listOf(dir.absolutePath, vendor).filter { it.isNotBlank() }.joinToString(";"), true)
+                    env.registerExecutionProviderLibrary("QNNExecutionProvider", File(dir, QnnRuntimePack.PROVIDER).absolutePath)
+                } catch (e: Exception) {
+                    android.util.Log.w("TyRVC/Engine", "Downloaded QNN provider could not be registered", e)
+                    return emptyList()
+                } catch (e: LinkageError) {
+                    android.util.Log.w("TyRVC/Engine", "Downloaded QNN native load failed", e)
+                    return emptyList()
+                }
             }
             val found = try {
                 env.epDevices.filter { it.epName == "QNNExecutionProvider" }
             } catch (_: Throwable) {
                 emptyList()
             }
-            cachedDevices = found
+            if (found.isNotEmpty()) cachedDevices = found
             return found
         }
     }
@@ -80,4 +92,12 @@ object Qnn {
         }
         return ep
     }
+
+    internal fun htpOptions(fp16: String, burst: Boolean): Map<String, String> =
+        epOptions("htp", fp16, burst).toMutableMap().apply {
+            runCatching { QnnRuntimePack.readyDir(templateApp) }.getOrNull()?.let { dir ->
+                remove("backend_type")
+                put("backend_path", File(dir, "libQnnHtp.so").absolutePath)
+            }
+        }
 }

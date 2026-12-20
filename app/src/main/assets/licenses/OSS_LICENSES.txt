@@ -91,9 +91,9 @@ Ty RVC 源码仓库: https://github.com/lele1145awa/Ty-RVC
      上游文件头注明其改编自 compose-miuix-ui 示例 (Apache-2.0)。该标注描述原组件来源，
      不视为对 KernelSU Manager 后续修改另行授予 Apache-2.0 许可。上游标注保留于文件头部。
 14. Qualcomm QNN / AI Engine Direct SDK — 高通专有许可。
-     APK 内的原生库由 com.qualcomm.qti:qnn-runtime:2.53.0 与
-     onnxruntime-android-qnn:2.9.0 依赖引入。应用进程通过 ONNX Runtime 动态注册
-     libonnxruntime_providers_qnn.so 以使用 QNN/HTP；不是独立 APK 或进程。
+     APK 不附带 QNN 原生库。用户启用可选 NPU 并单独接受许可后，应用从 Maven Central
+     获取 com.qualcomm.qti:qnn-runtime:2.53.0 与 onnxruntime-android-qnn:2.9.0 构件；
+     应用进程通过 ONNX Runtime 动态注册 libonnxruntime_providers_qnn.so，不是独立 APK 或进程。
      专有运行库适用 Qualcomm AI Stack License；原始通知见 Qualcomm-QNN-NOTICE.txt。
      本条说明打包与加载方式，不构成对 GPL 例外或组合分发许可的认定。
 15. MaterialKolor / material-color-utilities 6.1.0
@@ -114,6 +114,6 @@ Ty RVC 源码仓库: https://github.com/lele1145awa/Ty-RVC
 ———————————————————————————————————————————————
 [随附许可和通知]
 GPL-3.0.txt、MIT.txt、Apache-2.0.txt、BSD-2-Clause.txt、
-Google-Material-Color-Utilities-LICENSE.txt、Qualcomm-QNN-NOTICE.txt。
-Release 运行时依赖构件内附的许可与通知见 runtime-notices/INDEX.txt；
+Google-Material-Color-Utilities-LICENSE.txt、Qualcomm-QNN-NOTICE.txt、QNN-AI-Stack-2.53.0.txt。
+运行时依赖及按需下载构件的许可与通知见 runtime-notices/INDEX.txt；
 未在构件内找到原文的条目仍应按相应上游许可核查。

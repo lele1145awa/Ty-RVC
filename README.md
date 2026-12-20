@@ -38,7 +38,7 @@ APK 计划通过本仓库的 GitHub Releases 免费提供，以实际发布记�
 ./gradlew :app:assembleDebug
 ```
 
-Windows 使用 `gradlew.bat :app:assembleDebug`。Release 使用 `:app:assembleRelease`；签名参数和密钥仅在本机配置，不提交到仓库。普通构建无需 `-PwithExperimentalModels`。QNN 通过 Gradle 依赖获取，仓库不单独提供高通 SDK、AAR 或 `.so` 下载。
+Windows 使用 `gradlew.bat :app:assembleDebug`。Release 使用 `:app:assembleRelease`；签名参数和密钥仅在本机配置，不提交到仓库。普通构建无需 `-PwithExperimentalModels`。APK 不附带高通运行库；CPU 默认可用，用户可以在同意许可后从 Maven Central 获取可选的 QNN 组件。包外加载的设备兼容性需要实机验证。
 
 ## 项目引用与致谢
 

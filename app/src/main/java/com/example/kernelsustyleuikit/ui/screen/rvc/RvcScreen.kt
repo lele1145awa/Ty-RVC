@@ -3,6 +3,10 @@ package com.example.kernelsustyleuikit.ui.screen.rvc
 import android.net.Uri
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -117,6 +121,15 @@ private fun RvcScreenHost(
     val inferViewModel = viewModel<InferenceViewModel>()
     val rvcState by rvcViewModel.uiState.collectAsStateWithLifecycle()
     val inferState by inferViewModel.uiState.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+    val miuix = LocalUiMode.current == UiMode.Miuix
+    var showQnnConsent by remember { mutableStateOf(false) }
+    if (showQnnConsent) {
+        com.example.kernelsustyleuikit.ui.component.dialog.QnnConsentPage(
+            onDismiss = { showQnnConsent = false },
+            onInstalled = { inferViewModel.setBackend(1); showQnnConsent = false },
+        )
+    }
 
     // 从模型管理页返回时回读选中状态
     // round525 插话修 (用户: 设置已改但下方小字同步不及时, 要回父页再进才刷新) —
@@ -136,7 +149,11 @@ private fun RvcScreenHost(
         onRefresh = rvcViewModel::refresh,
         onOpenModels = { navigator.push(Route.Models) },
         onSetChunkT = inferViewModel::setChunkT,
-        onSetBackend = inferViewModel::setBackend,
+        onSetBackend = { index ->
+            if (index == 1 && com.example.kernelsustyleuikit.engine.QnnRuntimePack.readyDir(context) == null) {
+                if (miuix) navigator.push(Route.QnnConsent) else showQnnConsent = true
+            } else inferViewModel.setBackend(index)
+        },
         onSetFp16 = inferViewModel::setFp16,
         onSetBurst = inferViewModel::setBurst,
         onSetOutputSampleRate = inferViewModel::setOutputSampleRate,

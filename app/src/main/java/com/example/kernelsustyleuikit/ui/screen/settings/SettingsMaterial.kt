@@ -74,20 +74,18 @@ fun SettingPagerMaterial(
                 .verticalScroll(rememberScrollState())
         ) {
             Spacer(modifier = Modifier.height(8.dp))
-            // round519 (用户: "把设置页的检查更新卡片先隐藏了, 毕竟现在还没") —
-            // 尚未开源发布, 检查更新指向模板上游会误报; 开源发布时恢复
-            // SegmentedColumn(
-            //     modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-            //     content = listOf {
-            //         SegmentedSwitchItem(
-            //             icon = Icons.Filled.Update,
-            //             title = stringResource(id = R.string.settings_check_update),
-            //             summary = stringResource(id = R.string.settings_check_update_summary),
-            //             checked = uiState.checkUpdate,
-            //             onCheckedChange = actions.onSetCheckUpdate
-            //         )
-            //     }
-            // )
+            SegmentedColumn(
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                content = listOf {
+                    SegmentedSwitchItem(
+                        icon = Icons.Filled.Update,
+                        title = stringResource(R.string.settings_check_update),
+                        summary = stringResource(R.string.settings_check_update_summary),
+                        checked = uiState.checkUpdate,
+                        onCheckedChange = actions.onSetCheckUpdate,
+                    )
+                },
+            )
 
             SegmentedColumn(
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),

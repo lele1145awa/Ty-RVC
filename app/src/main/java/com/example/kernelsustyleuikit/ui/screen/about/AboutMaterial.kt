@@ -107,7 +107,12 @@ fun AboutScreenMaterial(
                 SegmentedColumn(
                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
                     content = listOf(
-                        // round518 (用户: 开源许可卡上方加用户协议/隐私政策卡片)
+                        {
+                            SegmentedListItem(
+                                onClick = { actions.onOpenLink(com.example.kernelsustyleuikit.ui.util.PROJECT_GITHUB) },
+                                headlineContent = { Text(stringResource(R.string.github_view_source)) },
+                            )
+                        },
                         {
                             SegmentedListItem(
                                 onClick = actions.onOpenTerms,

@@ -148,8 +148,8 @@ class OobeFlowTest {
             "未滑到底应显示滑动提示",
             rule.onAllNodesWithText("请滑动阅读至底部").fetchSemanticsNodes().isNotEmpty(),
         )
-        // 烧完 15s 阅读锁 (进页即计时 → 直接推进 16s)
-        rule.mainClock.advanceTimeBy(16_000L)
+        // 进页即计时，推进超过 5 秒阅读门槛。
+        rule.mainClock.advanceTimeBy(6_000L)
         rule.mainClock.autoAdvance = true
         scrollAgreementToBottom() // 滑到底门槛 → 提示消失, 倒计时已完 → 终文案
         awaitText("我已知晓并同意")
@@ -169,7 +169,7 @@ class OobeFlowTest {
         awaitText("Ty RVC")
         rule.onNodeWithContentDescription("开始").performClick()
         awaitText("用户协议")
-        rule.mainClock.advanceTimeBy(16_000L) // round521: 15s 锁进页即走, 直接烧完
+        rule.mainClock.advanceTimeBy(6_000L)
         rule.mainClock.autoAdvance = true
         scrollAgreementToBottom() // 滑到底门槛
         awaitText("我已知晓并同意")
@@ -177,10 +177,10 @@ class OobeFlowTest {
         // 必须先 performScrollTo 滚到可视区 (折叠外点击注入会落空)
         rule.onNodeWithText("我已阅读并同意《用户协议》").performScrollTo().performClick()
         rule.onNodeWithText("我已知晓并同意").performClick()
-        // 隐私政策步 (round518): 同款滑到底+勾选门槛 (15s 进页即走)
+        // 隐私政策同样要求 5 秒、滑到底和勾选。
         awaitText("隐私政策")
         rule.mainClock.autoAdvance = false
-        rule.mainClock.advanceTimeBy(16_000L)
+        rule.mainClock.advanceTimeBy(6_000L)
         rule.mainClock.autoAdvance = true
         scrollAgreementToBottom()
         awaitText("我已知晓并同意")
@@ -198,10 +198,11 @@ class OobeFlowTest {
         rule.onNodeWithText("取消").performClick()
         assertNoText("导入内容模型")
         rule.onNodeWithText("跳过").performClick()
-        awaitText("选择外观")
+        awaitText("初次设置")
+        rule.onNodeWithText("界面风格").performClick()
         // 外观步切到 Material: 主题子树会整体重建 — step 必须仍在外观步 (状态提升回归锚)
         rule.onNodeWithText("Material 3").performClick()
-        awaitText("选择外观")
+        awaitText("初次设置")
         awaitSingle("下一步")
         rule.onNodeWithText("下一步").performClick()
         awaitText("一切就绪")

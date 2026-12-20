@@ -551,7 +551,7 @@ class RvcEngine(
             if (devs.isEmpty()) {
                 throw EngineException("QNN EP 注册失败 (libonnxruntime_providers_qnn 未就绪)")
             }
-            opts.addExecutionProvider(devs, Qnn.epOptions("htp", cfg.fp16, Qnn.effectiveBurst(cfg.burst)))
+            opts.addExecutionProvider(devs, Qnn.htpOptions(cfg.fp16, Qnn.effectiveBurst(cfg.burst)))
         } else {
             // round355: CPU 回退路径多线程 (300ms 优化一环; ORT 默认单线程 → ARM 8核闲置)
             // round520: 线程数可配 (cfg.cpuThreads, 0=自动)

@@ -428,7 +428,11 @@ private fun AboutContent(
                             Color.Transparent,
                         ),
                     ) {
-                        // round518 (用户: 开源许可卡上方加用户协议/隐私政策卡片)
+                        ArrowPreference(
+                            title = stringResource(R.string.github_view_source),
+                            onClick = { actions.onOpenLink(com.example.kernelsustyleuikit.ui.util.PROJECT_GITHUB) },
+                        )
+                        // 用户协议、隐私政策及引用入口
                         ArrowPreference(
                             title = stringResource(R.string.disclaimer_title),
                             onClick = actions.onOpenTerms,

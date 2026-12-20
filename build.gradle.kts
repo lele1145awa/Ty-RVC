@@ -11,5 +11,5 @@ val androidCompileSdkVersionMinor by extra(2) // round325: miuix 0.9.5-rc05 Ë¶ÅÊ
 val androidBuildToolsVersion by extra("37.0.0")
 val androidSourceCompatibility by extra(JavaVersion.VERSION_21)
 val androidTargetCompatibility by extra(JavaVersion.VERSION_21)
-val managerVersionCode by extra(100295)
+val managerVersionCode by extra(100299)
 val managerVersionName by extra("a0.1.0")

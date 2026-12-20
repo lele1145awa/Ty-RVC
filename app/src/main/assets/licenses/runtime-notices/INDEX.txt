@@ -1,6 +1,6 @@
 Release 运行时依赖许可索引
 
-来源：Gradle releaseRuntimeClasspath 解析的唯一构件。包含传递依赖；不表示每个类都保留在 R8 输出。
+来源：Gradle releaseRuntimeClasspath 解析的构件及单独注明的按需组件。包含传递依赖；不表示每个类都保留在 R8 输出。
 附带文档按字节去重，保留原文。仅扫描构件及内嵌 JAR 中可识别的许可和通知；不包含 lint.jar（不进入运行时）。
 包内未见原文不是无许可义务；POM 条目是元数据，不替代许可、版权或 NOTICE。
 高通 AAR 自带适用协议 PDF（本索引不复制）及原始 NOTICE（随应用保留）。
@@ -279,10 +279,12 @@ com.microsoft.onnxruntime:onnxruntime-android:1.32.0
   classes.jar!/META-INF/LICENSE-1DS -> AndroidX-Compose-LICENSE.txt
 
 com.qualcomm.qti:onnxruntime-android-qnn:2.9.0
+  本版为按需组件，不随 APK 分发。
   POM: MIT License — https://opensource.org/licenses/MIT
   未发现名称匹配的内嵌许可或 NOTICE 文件
 
 com.qualcomm.qti:qnn-runtime:2.53.0
+  本版为按需组件，不随 APK 分发。
   POM: Qualcomm AI Hub Model License — https://softwarecenter.qualcomm.com/api/download/software/licenses/ai_model_hub/v1/LICENSE.pdf
   LICENSE.pdf -> 查原始 AAR 的 LICENSE.pdf
   NOTICE.txt -> ../Qualcomm-QNN-NOTICE.txt

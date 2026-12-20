@@ -80,7 +80,7 @@ android {
         applicationId = "com.tyrvc.mma"
         minSdk = androidMinSdkVersion
         targetSdk = androidTargetSdkVersion
-        versionCode = 100295
+        versionCode = 100299
         versionName = "a0.1.0"
 
         // 目标设备 (8+ Gen 1 及以上) 全为 arm64, 只打包 arm64-v8a, 避免多 ABI 膨胀
@@ -190,11 +190,8 @@ dependencies {
 
     implementation(libs.material.color.utilities) // round327: 自建DynamicColor层直依赖mcu (甩material-kolor)
 
-    implementation("com.qualcomm.qti:qnn-runtime:2.53.0")   // 核心 API (round529 升 2.51→2.53: +V85 skel = 骁龙8 Elite Gen6 支持)
-    // qnn-tflite-delegate 已停更 (最新仅 2.27.0, 2024-10), 与 runtime 2.51.0 存在 .so 版本冲突风险, 暂时移除;
-    // 如需 TFLite/QNN delegate 路线, 改用 onnxruntime-android-qnn:2.7.0 (官方持续维护)
-    implementation("com.microsoft.onnxruntime:onnxruntime-android:1.32.0")  // ORT 核心 (CPU EP + Java API)
-    implementation("com.qualcomm.qti:onnxruntime-android-qnn:2.9.0")        // QNN EP 插件 (HTP/GPU 后端, round529 与 runtime 2.53 对齐)
+    // QNN assets are obtained separately after opt-in; do not add Qualcomm AARs here.
+    implementation("com.microsoft.onnxruntime:onnxruntime-android:1.32.0")
 }
 
 kotlin {
