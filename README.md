@@ -9,9 +9,15 @@
 
 </div>
 
+<p align="center">
+  <img src="docs/screenshots/rvc-parameters.jpg" alt="Miuix 转换参数" width="24%">
+  <img src="docs/screenshots/rvc-conversion.jpg" alt="Miuix 文件变声结果" width="24%">
+  <img src="docs/screenshots/material-settings.jpg" alt="Material 3 设置" width="24%">
+</p>
+
 ## 关于项目
 
-Ty RVC 在手机上运行 RVC 变声，不需要把录音或模型上传到推理服务器。你可以导入音频文件生成 WAV，也可以通过麦克风实时变声并监听结果。界面可在 Miuix 与 Material 之间切换。
+Ty RVC 在手机上运行 RVC 变声，不需要把录音或模型上传到推理服务器。你可以导入音频文件生成 WAV，也可以通过麦克风实时变声并监听结果。界面可在 Miuix 与 Material 3 之间切换。
 
 - **模型导入**：支持兼容的 RVC ONNX 模型，也能在设备上把受支持的 `.pth` 转换为 ONNX。应用不附带音色模型。
 - **音高提取**：内置 FCPE，可导入兼容的 RMVPE 或 FCPE 模型；内置 FCPE 不负责音色转换。
@@ -22,7 +28,11 @@ Ty RVC 在手机上运行 RVC 变声，不需要把录音或模型上传到推�
 
 ## 下载与使用
 
-APK 计划通过本仓库的 GitHub Releases 免费提供，以实际发布记录为准。首次使用：
+APK 计划通过 [GitHub Releases](https://github.com/lele1145awa/Ty-RVC/releases) 免费提供，以实际发布记录为准。
+
+**CPU 默认可用，无需下载 QNN。** 若要启用骁龙 NPU，可在初次设置或 **RVC 设置 → 转换参数 → 推理后端** 选择 NPU。阅读并同意 Qualcomm 许可后，应用才会从 Maven Central 下载并校验运行库；跳过或不可用时仍可使用 CPU。
+
+首次使用：
 
 1. 打开 **RVC → RVC 设置 → 模型管理**，导入兼容的内容模型和获授权的变声模型，并选中要使用的音色。
 2. F0 来源默认用内置 FCPE；需要 RMVPE 时，切换至自定义并导入相应模型。
@@ -46,7 +56,7 @@ Windows 使用 `gradlew.bat :app:assembleDebug`。Release 使用 `:app:assembleR
 - **音高与推理**：[TorchFCPE](https://github.com/CNChTu/FCPE) 提供内置音高模型的上游基础；[ONNX Runtime](https://github.com/microsoft/onnxruntime) 提供推理运行时，[ONNX Runtime QNN EP](https://github.com/onnxruntime/onnxruntime-qnn) 与 [Qualcomm AI Engine Direct](https://www.qualcomm.com/developer/software/qualcomm-ai-engine-direct-sdk) 提供 NPU 路径。
 - **界面**：[KernelSU Style UI Kit](https://github.com/chenaizhang/KernelSU-Style-UI-Kit) 是界面模板来源；[Miuix](https://github.com/compose-miuix-ui/miuix) 和 [AndroidX / Jetpack Compose](https://github.com/androidx/androidx) 提供界面组件。
 
-完整的归属、版本和许可范围见[第三方声明](app/src/main/assets/licenses/OSS_LICENSES.txt)。
+完整的归属、版本和许可范围见[第三方声明](app/src/main/assets/licenses/OSS_LICENSES.txt)和[第三方资产来源说明](docs/third-party-provenance.md)。
 
 ## 许可证
 
